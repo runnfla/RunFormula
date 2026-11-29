@@ -15,7 +15,8 @@
 //  for full license information.
 //*****************************************************
 
-// TODO -oRFla.Parse -cRev.2026.05.03:move Buf to MemList
+// TODO -oRFla.Parse -cRev.2026.05.03: move Buf to MemList
+// TODO -oRFla.Parse -cRev.2026.11.29: remove tag None
 
 procedure FillError(Err:TRunFlaErrCode; P:pointer=nil);   //DONE -oRFla.Parse -cRev.2026.05.01: Proc FillError
 begin
@@ -55,18 +56,6 @@ begin
   SetLength(Buf[i], BufSize);
   SBuf:=PByte(Buf[i]);
   BufP:=SBuf;
-end;
-
-procedure NoneToken;                                  //DONE -oRFla.Parse -cRev.2026.05.01: Proc NoneToken
-begin
-  Sequence(TagNone);
-  RequestBuf(ExprTokenSize);
-  with PToken(BufP)^ do begin
-    Tag:=TagNone;
-    Source:=FlaPos;
-    Size:=ExprTokenSize;
-  end;
-  inc(BufP, ExprTokenSize);
 end;
 
 function AlignString(Lng:SizeInt):SizeInt; inline;        //DONE -oRFla.Parse -cRev.2026.05.01: Inline AlignString
@@ -330,7 +319,6 @@ begin
                         inc(P);
                         tf:=FindTextFin(P, c);
                         case tf-P of
-                          0 : NoneToken;
                           1 : CharToken(PByte(P)^);
                           2 : if P^='^' then CharToken(PByte(P+1)^-$40) else TextToken(P, tf-P);
                           else TextToken(P, tf-P);

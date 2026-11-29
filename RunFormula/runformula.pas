@@ -77,7 +77,7 @@ implementation
 
 {$define runfla_optuses}
 
-uses SysUtils                      , Dialogs, math
+uses SysUtils
 
 {$include runflaopt.inc}
 {$undef runfla_optuses} ;
@@ -238,7 +238,7 @@ type PContext = ^TContext;                    //DONE -oRFla.Main -cRev.2026.04.2
 begin
   with PContext(Context)^.FuncArg do begin
     if (Offset>=0) or (Offset<(-Count)) then RaiseError(ArgNumber);
-    Result:=Str2Str(AsStr(Term(PPByte(List[Count+Offset])^, PContext(Context)^)));
+    Result:=Str2Str(AsStr(Term(PPByte(List[Count+Offset])^, PContext(Context)^), true));
   end;
   PostArg(PContext(Context)^);
 end;
@@ -342,7 +342,7 @@ end;
 function RunFlaExecStr(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):string;
 var R : TValRec;                                          //DONE -oRFla.Main -cRev.2026.05.03: Func RunFlaExecStr
 begin
-  Result:=Str2Str(AsStr(Exec(Fla, Error, FlaVar, @R)));
+  Result:=Str2Str(AsStr(Exec(Fla, Error, FlaVar, @R), true));
   FreeValue(@R);
 end;
 
@@ -350,7 +350,7 @@ function RunFlaExecStr(constref Fla:string; FlaVar:TRunFlaVar=nil):string;
 var Error : TRunFlaError = (Code : Unknown);              //DONE -oRFla.Main -cRev.2026.05.03: Func RunFlaExecStr
     R : TValRec;             // prevent filling
 begin
-  Result:=Str2Str(AsStr(Exec(Fla, Error, FlaVar, @R)));
+  Result:=Str2Str(AsStr(Exec(Fla, Error, FlaVar, @R), true));
   FreeValue(@R);
 end;
 
@@ -358,16 +358,14 @@ procedure RunFlaExecVrt(constref Fla:string; out VrtResult:TRFVariant; FlaVar:TR
 var Error : TRunFlaError = (Code : Unknown);              //DONE -oRFla.Main -cRev.2026.00.00: Proc RunFlaExecVrt
     R : TValRec;             // prevent filling
 begin
-  Exec(Fla, Error, FlaVar, @R);
-  AsVrt(@R, VrtResult);
+  AsVrt(Exec(Fla, Error, FlaVar, @R), VrtResult);
   FreeValue(@R);
 end;
 
 procedure RunFlaExecVrt(constref Fla:string; out VrtResult:TRFVariant; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil);
 var R : TValRec;                                          //DONE -oRFla.Main -cRev.2026.00.00: Proc RunFlaExecVrt
 begin
-  Exec(Fla, Error, FlaVar, @R);
-  AsVrt(@R, VrtResult);
+  AsVrt(Exec(Fla, Error, FlaVar, @R), VrtResult);
   FreeValue(@R);
 end;
 

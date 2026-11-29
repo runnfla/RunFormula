@@ -117,12 +117,33 @@ const TagName : array[TTag] of string = (
   'Phy');
 
 procedure MyRunFlaVar(constref Name:string; var VrtResult:TRFVariant; var Save:boolean);
+var V : TValRec;
+    s : string;
 begin
-  with VrtResult do begin
-    Float:=StrToFloat(InputBox('', 'Get value for variable <'+Name+'>', ''));
-    VrType:=VrFloat;
-  end;
   Save:=false;
+  s:=InputBox('Get value for variable: '+Name, '', '');
+  if length(s)=0 then begin
+    VrtResult.VrType:=VrNone;
+    exit;
+  end;
+  if s[1]=#$27 then begin
+    VrtResult.Str:=RightStr(s, length(s)-1);
+    VrtResult.VrType:=VrString;
+    exit;
+  end;
+  ParseValue(PChar(s), PChar(s)+length(s), @V);
+  with V do begin
+    TVType(VrtResult.VrType):=VType;
+    case VType of
+      VInt   : VrtResult.Int:=Int;
+      VChar  : VrtResult.Str:=char(Int);
+      VFloat : VrtResult.Float:=Flo;
+      VCplex : begin VrtResult.Float:=Flo; VrtResult.Image:=Img; end;
+      VGap   : begin VrtResult.LBound:=Flo; VrtResult.RBound:=Img; end;
+      VIGap  : begin VrtResult.LIntBnd:=Int; VrtResult.RIntBnd:=IBnd; end
+    end;
+    VrtResult.Dim:=VPhy;
+  end;
 end;
 
 procedure AppendResult(ArgCount:SizeInt; Context:pointer; var VrtResult:TRFVariant);
@@ -240,14 +261,23 @@ end;
 
 procedure TDemoForm.ExecButtonClick(Sender: TObject);
 var FlaError : TRunFlaError;
-    Exec : string;
-    Vrt : TRFVariant;
+    s : string;
+    vrt : TRFVariant;
 begin
-  ResultMemo.Clear;
   RunFlaFuncReg('appendresult', @AppendResult);
-  if VrtCheckBox.Checked
-  then RunFlaExecVrt(RunFlaParse(FlaSynEdit.Text, FlaError), Vrt, FlaError, @MyRunFlaVar)
-  else Exec:=RunFlaExecStr(RunFlaParse(FlaSynEdit.Text, FlaError), FlaError, @MyRunFlaVar);
+  ResultMemo.Clear;
+  if VrtCheckBox.Checked then begin
+    RunFlaExecVrt(RunFlaParse(FlaSynEdit.Text, FlaError), vrt, FlaError, @MyRunFlaVar);
+    with vrt do case VrType of
+      VrNone   : s:='';
+      VrInt    : s:=IntToStr(Int);
+      VrFloat  : s:=FloatToStr(Float);
+      VrCplex  : s:='('+FloatToStr(Float)+', '+FloatToStr(Image)+')';
+      VrRange  : s:='['+FloatToStr(LBound)+':'+FloatToStr(RBound)+']';
+      VrIntRng : s:='('+IntToStr(LIntBnd)+':'+IntToStr(RIntBnd)+']';
+      VrString : s:=Str;
+    end;
+  end else s:=RunFlaExecStr(RunFlaParse(FlaSynEdit.Text, FlaError), FlaError, @MyRunFlaVar);
   with FlaError do if Code<>OK then begin
     ResultMemo.Text:='ERROR at Position '+IntToStr(Position)+': '+RunFlaErrorMsg[Code].ErrMsg+
     ' "'+Value+'"';
@@ -255,7 +285,7 @@ begin
     FlaSynEdit.SelEnd:=Position+2;
     exit;
   end;
-  ResultMemo.Append(Exec);
+  ResultMemo.Append(s);
 end;
 
 procedure TDemoForm.TestsButtonClick(Sender: TObject);

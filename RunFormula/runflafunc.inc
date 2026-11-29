@@ -759,7 +759,7 @@ begin
   if ArgCount<>1 then RaiseError(ArgNumber);
   Result:=NewLV(Context);
   with Result^ do begin
-    Str:=Str2Ptr(AsStr(Arg(-1, Context)));
+    Str:=Str2Ptr(AsStr(Arg(-1, Context), true));
     VType:=VStr;
   end;
   PostArg(Context);

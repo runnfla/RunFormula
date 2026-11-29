@@ -144,15 +144,12 @@ begin
   p:=PByte(S);
   if p=nil then exit;
   dec(p, SAnsiRec);
-  with PAnsiRec(p)^ do begin
-    if Len=0 then exit;
-    if Ref<0 then begin
-      SetLength(Result, Len);
-      d:=PByte(Result)-SAnsiRec;
-      DataCopy(p, d, Len+(SAnsiRec+1));
-      PAnsiRec(d)^.Ref:=1;
-    end else Result:=S;
-  end;
+  with PAnsiRec(p)^ do if Ref<0 then begin
+    SetLength(Result, Len);
+    d:=PByte(Result)-SAnsiRec;
+    DataCopy(p, d, Len+(SAnsiRec+1));
+    PAnsiRec(d)^.Ref:=1;
+  end else Result:=S;
 end;
 
 // ===== Math =====
@@ -479,38 +476,39 @@ end;
 // ===== Text =====
 {$include runflatext.inc}
 
-function AsStr(PV:PValRec):string;                         //DONE -oRFla.Lib -cRev.2026.05.13: Func AsStr
+function AsStr(PV:PValRec; NoneFlg:boolean=false):string;    //DONE -oRFla.Lib -cRev.2026.05.13: Func AsStr
 var scl : TRFloat = 1;
     ofs : TRFloat = 0;
     s : string;
     flg : SizeInt;
 begin
   with PV^ do case VType of
-    VNone : PByte(Result):=nil;  // ---> RaiseError(ArrDisallow); ????
-    VStr  : Result:=string(Str);
+    VNone : if NoneFlg then PByte(Result):=nil else RaiseError(NoneDisallow);
+    VChar : begin
+              Result:=string(MakeStrPtr(1));
+              Result[1]:=char(Int);
+            end;
+    VStr  : if Ansi[-1]<>0 then Result:=string(Str) else PByte(Result):=nil;
     VArr  : RaiseError(ArrDisallow);
     else
-      PByte(s):=nil;
       if VPhy<>0 then begin
         s:=DecodePhy(VPhy, scl, ofs, flg);
         s:=#$20+SelectPref(PV, scl, flg)+s;
       end;
       if (scl<>1) or (ofs<>0) then case VType of
-        VInt, VChar : Result:=Num2Str((Int-ofs)/scl);
+        VInt   : Result:=Num2Str((Int-ofs)/scl);
         VFloat : Result:=Num2Str((Flo-ofs)/scl);
         VCplex : Result:='('+Num2Str((Flo-ofs)/scl)+', '+Num2Str(Img/scl)+')';
         VGap   : Result:='['+Num2Str((Flo-ofs)/scl)+':'+Num2Str((Img-ofs)/scl)+']';
         VIGap  : Result:='['+Num2Str((Int-ofs)/scl)+':'+Num2Str((IBnd-ofs)/scl)+']';
       end else case VType of
-        VInt   : Result:=IntToStr(Int);
-        VChar  : if VPhy=0 then Result:=char(Int) else Result:=IntToStr(Int);
+        VInt   : Result:=Num2Str(Int);
         VFloat : Result:=Num2Str(Flo);
         VCplex : Result:='('+Num2Str(Flo)+', '+Num2Str(Img)+')';
         VGap   : Result:='['+Num2Str(Flo)+':'+Num2Str(Img)+']';
         VIGap  : Result:='['+Num2Str(Int)+':'+Num2Str(IBnd)+']';
       end;
-      Result:=Result+s;
-      PAnsiRec(PByte(Result)-SAnsiRec)^.CodePage:=CP_ACP;
+      if VPhy<>0 then Result:=Result+s;
   end;
 end;
 
@@ -532,7 +530,7 @@ begin
       VCplex : begin V.Float:=Flo; V.Image:=Img; end;
       VGap   : begin V.LBound:=Flo; V.RBound:=Img; end;
       VIGap  : begin V.LIntBnd:=Int; V.RIntBnd:=IBnd; end;
-      VStr   : V.Str:=Str2Str(string(Str));
+      VStr   : if Ansi[-1]<>0 then V.Str:=Str2Str(string(Str)) else PByte(V.Str):=nil;
       VArr   : RaiseError(ArrDisallow);
     end;
     V.Dim:=VPhy;
