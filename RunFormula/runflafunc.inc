@@ -1356,7 +1356,7 @@ begin
   s:=AsStr(Arg(-1, Context));
   p:=PByte(s);
   if p=nil then RaiseError(EmptyString);
-  phy:=PhyCapture(PChar(p), PChar(p+PSizeInt(p)[-1]), scl, ofs);
+  phy:=EncodePhy(PChar(p), PChar(p+PSizeInt(p)[-1]), scl, ofs);
   PostArg(Context);
   Result:=NewLV(Context);
   ApplyPhyToPV(ValCopy(Arg(-2, Context), Result), phy, scl, ofs);
@@ -1373,7 +1373,7 @@ begin
   s:=AsStr(Arg(-1, Context));
   p:=PByte(s);
   if p=nil then RaiseError(EmptyString);
-  phy:=PhyCapture(PChar(p), PChar(p+PSizeInt(p)[-1]), scl, ofs);
+  phy:=EncodePhy(PChar(p), PChar(p+PSizeInt(p)[-1]), scl, ofs);
   PostArg(Context);
   Result:=NewLV(Context);
   with ValCopy(Arg(-2, Context), Result)^ do begin
@@ -1400,19 +1400,15 @@ end;
 
 function Fla_UNITSTR(ArgCount:SizeInt; var Context:TContext):PValRec;  //DONE -oRFla.Func -cRev.2026.10.08: Func Fla_UNITSTR
 var pv : PValRec;
-    s : string;
-    scl, ofs : TRFloat;
-    flg : SizeInt;
+    f : TRFloat;
 begin
   if ArgCount<>2 then RaiseError(ArgNumber);
   Result:=NewLV(Context);
   with Result^ do begin
     pv:=Arg(-2, Context);
     if pv^.VPhy<>0 then begin
-      s:=DecodePhy(pv^.VPhy, scl, ofs, flg);
-      if AsBool(Arg(-1, Context)) then s:=SelectPref(pv, scl, flg)+s;
+      Str:=Str2Ptr(DecodePhy(pv, AsBool(Arg(-1, Context)), f, f));
       PostArg(Context);
-      Str:=Str2Ptr(s);
     end else Str:=@CEmptyStr.Zero;
     VType:=VStr;
   end;

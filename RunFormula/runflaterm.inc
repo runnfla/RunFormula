@@ -302,7 +302,7 @@ begin
         TagNOT      : LVal(not AsInt(R));                                    // not unary
         TagPower    : case CaseType[L^.VType, R^.VType] of                   // **
                         VInt   : if IntPower(L^.Int, R^.Int, I) then LVal(Power(L^.Int, R^.Int)) else LVal(I);
-                        VFloat : LVal(Power(L^.Flo, AsInt(R)));
+                        VFloat : LVal(Power(AsFloat(L), AsInt(R)));
                         VCplex : begin
                                    with L^ do begin fa:=Flo; fb:=Img; end;
                                    I:=AsInt(R);

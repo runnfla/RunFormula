@@ -480,7 +480,6 @@ function AsStr(PV:PValRec; NoneFlg:boolean=false):string;    //DONE -oRFla.Lib -
 var scl : TRFloat = 1;
     ofs : TRFloat = 0;
     s : string;
-    flg : SizeInt;
 begin
   with PV^ do case VType of
     VNone : if NoneFlg then PByte(Result):=nil else RaiseError(NoneDisallow);
@@ -491,10 +490,7 @@ begin
     VStr  : if Ansi[-1]<>0 then Result:=string(Str) else PByte(Result):=nil;
     VArr  : RaiseError(ArrDisallow);
     else
-      if VPhy<>0 then begin
-        s:=DecodePhy(VPhy, scl, ofs, flg);
-        s:=#$20+SelectPref(PV, scl, flg)+s;
-      end;
+      if VPhy<>0 then s:=DecodePhy(PV, true, scl, ofs);
       if (scl<>1) or (ofs<>0) then case VType of
         VInt   : Result:=Num2Str((Int-ofs)/scl);
         VFloat : Result:=Num2Str((Flo-ofs)/scl);
@@ -508,7 +504,7 @@ begin
         VGap   : Result:='['+Num2Str(Flo)+':'+Num2Str(Img)+']';
         VIGap  : Result:='['+Num2Str(Int)+':'+Num2Str(IBnd)+']';
       end;
-      if VPhy<>0 then Result:=Result+s;
+      if VPhy<>0 then Result:=Result+#$20+s;
   end;
 end;
 
@@ -572,18 +568,14 @@ var fa, fb, fc, fd : TRFloat;
     IL, IR : SizeInt;
 
   function DiffStr:SizeInt;                                //DONE -oRFla.Lib -cRev.2026.11.28: Func DiffStr
-  var lng : SizeInt = 0;                   // not inline, diffsize = 8
-      px, py, fin : PByte;
-      sx, sy : string;                     // ansistrings, null terminator is used
+  var lng : SizeInt;                       // diffsize = 8
+      px, py, fin : PByte;                 // ansistrings, null terminator is used
   begin
-    sx:=AsStr(L);
-    px:=PByte(sx);
-    if px<>nil then lng:=PSizeInt(px)[-1];
-    sy:=AsStr(R);
-    py:=PByte(sy);
-    if py=nil then Exit(lng);
-    Result:=lng-PSizeInt(py)[-1];
-    if Result<>0 then exit;
+    lng:=L^.Ansi[-1];
+    Result:=lng-R^.Ansi[-1];
+    if (Result<>0) or (lng=0) then exit;
+    py:=R^.Str;
+    px:=L^.Str;
     Result:=px^-py^;
     if Result<>0 then exit;
     fin:=px+lng-SI;
@@ -599,6 +591,15 @@ var fa, fb, fc, fd : TRFloat;
       inc(px);
     end;
     Result:=px^-py^;
+  end;
+
+  function DiffChar(C:SizeInt; Ansi:PSizeInt):SizeInt;     //DONE -oRFla.Lib -cRev.2026.11.29: Func DiffChar
+  begin
+    case Ansi[-1] of
+      0 : Result:=1;
+      1 : Result:=C-PByte(Ansi)^;
+      else Result:=-1;
+    end;
   end;
 
 begin
@@ -642,7 +643,9 @@ begin
                if (L^.Int>=R^.Int) and (IL<=IR) then Exit(2);
              end;
     VStr   : begin
-               IL:=DiffStr;
+               if L^.VType=VChar then IL:=DiffChar(L^.Int, R^.Ansi)
+                 else if R^.VType=VChar then IL:= -DiffChar(R^.Int, L^.Ansi)
+                 else IL:=DiffStr;
                if IL=0 then exit;
                if IL>0 then Exit(1);
              end;

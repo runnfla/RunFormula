@@ -380,7 +380,7 @@ begin
       '`' : begin
               inc(P);
               tf:=FindTextFin(P, '`');
-              I:=PhyCapture(P, tf, scl, ofs);
+              I:=EncodePhy(P, tf, scl, ofs);
               case PreTag of
                 TagValue    : begin
                                 if (scl<>1) or (ofs<>0) then begin
