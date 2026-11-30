@@ -211,10 +211,10 @@ var vr : TValRec;
     inc(BufP, L);
   end;
 
-  procedure CharToken(Chr:byte); inline;              //DONE -oRFla.Parse -cRev.2026.10.06: Inline CharToken
+  procedure CharToken(C:byte); inline;                //DONE -oRFla.Parse -cRev.2026.10.06: Inline CharToken
   begin
     with vr do begin
-      Int:=Chr;
+      Int:=C;
       VType:=VChar;
       VPhy:=0;
     end;

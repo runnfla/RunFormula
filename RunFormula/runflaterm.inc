@@ -109,15 +109,9 @@ var L : PValRec = @CVnone;        // init VMode
   end;
 
   procedure QBall(const C, X, Y:TRFloat);                      //DONE -oRFla.Term -cRev.2026.10.26: Proc QBall
-  var m : TRFloat;
   begin
-    m:=Hypot2(X, Y)*2;
     FreeLR;
-    with L^ do begin
-      Flo:=C-m;
-      Img:=C+m;
-      VType:=VGap;
-    end;
+    Ball(C, Hypot2(X, Y)*2, L);
   end;
 
   function LNone:PValRec;                                      //DONE -oRFla.Term -cRev.2026.10.16: Func LNone

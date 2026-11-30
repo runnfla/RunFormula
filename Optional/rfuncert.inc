@@ -291,9 +291,11 @@ begin
   AsBall(Arg(-2, Context), f, m);
   Result^.VPhy:=Context.TermResult^.VPhy;
   PostArg(Context);
-  Ball(f, AsFloat(Arg(-1, Context))*m, Result);
+  m:=AsFloat(Arg(-1, Context))*m;
+  if m<0 then RaiseError(InvalidValue);
   if Context.TermResult^.VPhy<>0 then RaiseError(DimDisallow);
   PostArg(Context);
+  Ball(f, m, Result);
 end;
 
 function Fla_TCRIT(ArgCount:SizeInt; var Context:TContext):PValRec;       //DONE -oRFla.Uncert -cRev.2026.11.17: Func Fla_TCRIT
