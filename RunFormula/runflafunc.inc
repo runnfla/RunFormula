@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Built-in functions
-//  Rev. 5.11.2026
+//  Rev. 3.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -1398,16 +1398,16 @@ begin
   PostArg(Context);
 end;
 
-function Fla_UNITSTR(ArgCount:SizeInt; var Context:TContext):PValRec;  //DONE -oRFla.Func -cRev.2026.10.08: Func Fla_UNITSTR
+function Fla_UNITSTR(ArgCount:SizeInt; var Context:TContext):PValRec;  //DONE -oRFla.Func -cRev.2026.12.03: Func Fla_UNITSTR
 var pv : PValRec;
-    f : TRFloat;
+    f1, f2 : TRFloat;
 begin
   if ArgCount<>2 then RaiseError(ArgNumber);
   Result:=NewLV(Context);
   with Result^ do begin
     pv:=Arg(-2, Context);
     if pv^.VPhy<>0 then begin
-      Str:=Str2Ptr(DecodePhy(pv, not AsBool(Arg(-1, Context)), f, f));
+      Str:=Str2Ptr(DecodePhy(pv, not AsBool(Arg(-1, Context)), f1, f2));
       PostArg(Context);
     end else Str:=@CEmptyStr.Zero;
     VType:=VStr;
@@ -1415,7 +1415,7 @@ begin
   PostArg(pv, Context);
 end;
 
-procedure FuncRegister;                                                //DONE -oRFla.Func -cRev.2026.00.00: Proc FuncRegister
+procedure FuncRegister;                                                //DONE -oRFla.Func -cRev.2026.12.03: Proc FuncRegister
 begin
   FuncReg('abort', @Fla_ABORT);
   FuncReg('exit', @Fla_EXIT);
