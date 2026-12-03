@@ -270,7 +270,7 @@ begin
         SZ:=P-fp;
         L:=0;
         for i:=0 to UnitList.Count-1 do with PUnitDesc(UnitList.List[i])^ do begin
-          L:=BackCompare(fp, P, Abbr, (Flag and UPF)=0);
+          L:=BackCompare(fp, P, Abbr, (Flag and UPP)=0);
           if L=0 then continue;
           t:=Scale;
           if FindPref(fp, t) then continue;
@@ -313,98 +313,108 @@ begin
   if brc<>0 then raise EError.Create(MissingBracket, P);
 end;
 
-function DecodePhy(PV:PValRec; DoPref:boolean; out Scl, Offs:TRFloat):string;
-var fu : boolean = true;                              //DONE -oRFla.Text -cRev.2026.00.00: Func DecodePhy
+function DecodePhy(PV:PValRec; NoPref:boolean; out Scl, Offs:TRFloat):string;
+var flg : SizeInt = 0;            //DONE -oRFla.Text -cRev.2026.12.03: Func DecodePhy
+    fscl : TRFloat = 1;
+    emcnt : integer = 0;
+    fu : boolean = true;
     dx, dy : TDPhy;
     buf : PSizeInt;
-    Flg, L, t, exp, emns, i : SizeInt;
-    b : integer;
+    ulcnt, exp, emns, t, i : SizeInt;
     f, ft : TRFloat;
+    b : integer;
 begin
-  Flg:=UPF;
-  L:=UnitList.Count-1;
-  if L<0 then raise EError.Create(UnDecodeDim);
-  for i:=0 to L do with PUnitDesc(UnitList.List[i])^ do
-    if (Sig=PV^.VPhy) and ((Flag and UOP)=0) then begin
-      Scl:=Scale;
-      Offs:=Offset;
-      if Offs=0 then Flg:=Flag and (not USG);   // reset USG, enable prefix with USG flag
-      Result:=Abbr;
-      exit;             //// !!!!!!!!!!!
-  end;
-  PByte(Result):=nil;
-  Scl:=1;
+  ulcnt:=UnitList.Count-1;
+  if ulcnt<0 then RaiseError(UnDecodeDim);
   Offs:=0;
   dx.DI:=PV^.VPhy;
-  buf:=GetMem((L+1)*SI);
-  for i:=0 to L do buf[i]:=0;
-  for i:=0 to L do with PUnitDesc(UnitList.List[i])^ do begin
-    if ((Flag and (USG or UOP))<>0) {or (Offset<>0)} then continue;
-    dy.DI:=Sig;
-    exp:=high(ShortInt);
-    emns:=high(ShortInt);
-    for b:=0 to SIm1 do if dy.DB[b]<>0 then begin
-      if dx.DB[b]=0 then begin
-        exp:=0;
-        emns:=0;
-        break;
-      end;
-      t:=abs(dx.DB[b]) div abs(dy.DB[b]);
-      if ((dx.DB[b] xor dy.DB[b]) and $80)=0 then begin
-        if t<exp then exp:=t;
-        emns:=0;
-      end else begin
-        if t<emns then emns:=t;
-        exp:=0;
-      end;
-      if (exp=0) and (emns=0) then break;
-    end;
-    if (exp=0) and (emns=0) then continue;
-    if exp=0 then exp:= -emns;
-    buf[i]:=exp;
-    Scl:=Scl*Power(Scale, exp);
-    dx.DI:=PhyMinus(dx.DI, PhyMult(Sig, exp));
-  end;
-  if dx.DI<>0 then begin
-    FreeMem(buf);
-    raise EError.Create(UnDecodeDim);
-  end;
-  for i:=0 to L do if buf[i]=1 then with PUnitDesc(UnitList.List[i])^ do begin
-    if fu then begin
-      if (Flag and UCPP)=0 then Flg:=Flag or USG;
+  for i:=0 to ulcnt do with PUnitDesc(UnitList.List[i])^ do
+    if (Sig=dx.DI) and ((Flag and UOF)=0) then begin
+      flg:=Flag;
+      fscl:=Scale;
+      Offs:=Offset;
+      Result:=Abbr;
       fu:=false;
-    end else Result:=Result+#$20;
-    Result:=Result+Abbr;
+      break;
   end;
-  for i:=0 to L do if buf[i]>1 then begin
-    if fu then fu:=false else Result:=Result+#$20;
-    Result:=Result+PUnitDesc(UnitList.List[i])^.Abbr+'^'+IntToStr(buf[i]);
-  end;
-  b:=0;
-  for i:=0 to L do if buf[i]<0 then begin
-    inc(b);
-    if b=2 then break;
-  end;
-  if b>0 then begin
-    if PByte(Result)=nil then Result:='1';
-    Result:=Result+'/';
-    if b=2 then Result:=Result+'(';
-    fu:=true;
-    for i:=0 to L do begin
-      exp:= -buf[i];
-      if exp<=0 then continue;
-      if fu then fu:=false else Result:=Result+#$20;
-      Result:=Result+PUnitDesc(UnitList.List[i])^.Abbr;
-      if exp>1 then Result:=Result+'^'+IntToStr(exp);
+  if fu then begin
+    buf:=GetMem((ulcnt+1)*SI);
+    for i:=0 to ulcnt do buf[i]:=0;
+    for i:=0 to ulcnt do with PUnitDesc(UnitList.List[i])^ do begin
+      if (Flag and (USG or UOF))<>0 then continue;
+      dy.DI:=Sig;
+      exp:=HI;
+      emns:=LI;
+      for b:=0 to SIm1 do if dy.DB[b]<>0 then begin
+        t:=dx.DB[b] div dy.DB[b];
+        case t of
+          LI .. -1 : begin
+                       exp:=0;
+                       if emns=0 then break;
+                       if emns<t then emns:=t;
+                     end;
+                 0 : begin
+                       exp:=0;
+                       emns:=0;
+                       break;
+                     end;
+           1 .. HI : begin
+                       emns:=0;
+                       if exp=0 then break;
+                       if exp>t then exp:=t;
+                     end;
+        end;
+      end;
+      if exp=0 then begin
+        if emns<>0 then begin
+          exp:=emns;
+          inc(emcnt);
+        end else continue;
+      end;
+      buf[i]:=exp;
+      fscl:=Power(Scale, exp)*fscl;
+      dx.DI:=PhyMinus(dx.DI, PhyMult(Sig, exp));
+      if dx.DI=0 then break;
     end;
-    if b=2 then Result:=Result+')';
+    if dx.DI<>0 then begin
+      FreeMem(buf);
+      RaiseError(UnDecodeDim);
+    end;
+    PByte(Result):=nil;
+    for i:=0 to ulcnt do if buf[i]=1 then with PUnitDesc(UnitList.List[i])^ do begin
+      if fu then begin
+        flg:=Flag;
+        if (flg and UCPP)<>0 then NoPref:=true;
+        fu:=false;
+      end else Result:=Result+#$20;
+      Result:=Result+Abbr;
+    end;
+    if fu then NoPref:=true;
+    for i:=0 to ulcnt do begin
+      exp:=buf[i];
+      if exp>1 then begin
+        if fu then fu:=false else Result:=Result+#$20;
+        Result:=Result+PUnitDesc(UnitList.List[i])^.Abbr+'^'+Num2Str(exp);
+      end;
+    end;
+    if emcnt>0 then begin
+      if fu then Result:='1';
+      Result:=Result+'/';
+      if emcnt>1 then Result:=Result+'(';
+      fu:=true;
+      for i:=0 to ulcnt do begin
+        exp:= -buf[i];
+        if exp<=0 then continue;
+        if fu then fu:=false else Result:=Result+#$20;
+        Result:=Result+PUnitDesc(UnitList.List[i])^.Abbr;
+        if exp>1 then Result:=Result+'^'+Num2Str(exp);
+      end;
+      if emcnt>1 then Result:=Result+')';
+    end;
+    FreeMem(buf);
   end;
-  FreeMem(buf);
-
-
-
-  PByte(Result):=nil;
-  if (Flg and UPF)<>0 then exit;
+  Scl:=fscl;
+  if ((flg and UPP)<>0) or NoPref then exit;
   with PV^ do case VType of
     VNone  : exit;
     VCplex : f:=Hypot2(Flo, Img)*2;
@@ -413,13 +423,14 @@ begin
       f:=abs(f);
       if f=ft then f:=f*2;
   end;
-  f:=f/Scl;
+  f:=(f-Offs)/fscl;
+  flg:=flg or UOF;
   for i:=0 to PrefList.Count-1 do with PPrefAbbr(PrefList.List[i])^ do begin
-    if (Flag and (Flg or UOP))<>0 then continue;
+    if (Flag and flg)<>0 then continue;
     ft:=f/Scale;
     if (ft>=1) and (ft<1000) then begin
-      Scl:=Scl*Scale;
-      Result:=Abbr;
+      Scl:=fscl*Scale;
+      Result:=Abbr+Result;
       exit;
     end;
   end;

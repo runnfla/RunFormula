@@ -1407,7 +1407,7 @@ begin
   with Result^ do begin
     pv:=Arg(-2, Context);
     if pv^.VPhy<>0 then begin
-      Str:=Str2Ptr(DecodePhy(pv, AsBool(Arg(-1, Context)), f, f));
+      Str:=Str2Ptr(DecodePhy(pv, not AsBool(Arg(-1, Context)), f, f));
       PostArg(Context);
     end else Str:=@CEmptyStr.Zero;
     VType:=VStr;

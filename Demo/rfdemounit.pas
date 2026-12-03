@@ -344,7 +344,7 @@ begin
       flg:=false;
     end else begin
       Lst.Append(Info);
-      if (UnitDesc.Flag and UPF)=0 then for PrefAbbr in UnitPrefixes do begin
+      if (UnitDesc.Flag and UPP)=0 then for PrefAbbr in UnitPrefixes do begin
         s:=PrefAbbr.Abbr+Info;
         if Lst.Find(s, k) then begin
           ResultMemo.Append('Unit duplicated: '+s);

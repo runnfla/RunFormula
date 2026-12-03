@@ -218,7 +218,7 @@ type
   TCharSet = set of char;
 
   TUnitDesc = record
-    Sig : SizeInt;
+    Sig : SizeInt;                // must be not zero
     Scale : TRFloat;              // Scale must be positive
     Offset : TRFloat;             // K = (C * 1.0) + 273.15
     Flag : integer;
@@ -262,9 +262,9 @@ const
 {$endif}
 
   // Units control flags
-  UOP  = 1;                // output prohibited
+  UOF  = 1;                // output forbidden
   USG  = 2;                // single unit, compounding prohibited
-  UPF  = 4;                // prefix forbidden
+  UPP  = 4;                // prefix prohibited
   UCPP = 8;                // compounding prefix prohibited
 
   OpLevel : array[TTag] of byte = (

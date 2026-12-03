@@ -490,7 +490,7 @@ begin
     VStr  : if Ansi[-1]<>0 then Result:=string(Str) else PByte(Result):=nil;
     VArr  : RaiseError(ArrDisallow);
     else
-      if VPhy<>0 then s:=DecodePhy(PV, true, scl, ofs);
+      if VPhy<>0 then s:=DecodePhy(PV, false, scl, ofs);
       if (scl<>1) or (ofs<>0) then case VType of
         VInt   : Result:=Num2Str((Int-ofs)/scl);
         VFloat : Result:=Num2Str((Flo-ofs)/scl);
