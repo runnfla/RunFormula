@@ -19,12 +19,13 @@
 
 function GetTimeout(IsArg:boolean; var Context:TContext):SizeInt;      //DONE -oRFla.Func -cRev.2026.11.25: Func GetTimeout
 begin
+  Result:=10;                // 10 sec
   if IsArg then begin
     Result:=AsInt(Arg(-1, Context));
     if (Result<0) or (Result>(HI div 1000)) then RaiseError(InvalidValue);
     if Context.TermResult^.VPhy<>0 then RaiseError(DimDisallow);
     PostArg(Context);
-  end else Result:=10;                // 10 sec
+  end;
   if Result>0 then begin
     Result:=Result*1000+Context.Tick;
     if Result=0 then Result:=1;
@@ -75,8 +76,9 @@ begin
   ArgCount:= -ArgCount;
   b:=AsBool(Arg(ArgCount, Context));
   PostArg(Context);
+  Result:=@CVnone;
   if b then Result:=Arg(ArgCount+1, Context)
-    else if ArgCount= -3 then Result:=Arg(-1, Context) else Result:=@CVnone;
+    else if ArgCount= -3 then Result:=Arg(-1, Context);
 end;
 
 function Fla_IN(ArgCount:SizeInt; var Context:TContext):PValRec;       //DONE -oRFla.Func -cRev.2026.11.11: Func Fla_IN
@@ -115,7 +117,8 @@ begin
     inc(ArgCount);
   until ArgCount>= -1;
   PostArg(pv, Context);
-  if ArgCount<0 then Result:=Arg(ArgCount, Context) else Result:=@CVnone;
+  Result:=@CVnone;
+  if ArgCount<0 then Result:=Arg(ArgCount, Context);
 end;
 
 function Fla_REPEAT(ArgCount:SizeInt; var Context:TContext):PValRec;   //DONE -oRFla.Func -cRev.2026.11.27: Func Fla_REPEAT
@@ -938,7 +941,8 @@ begin
                  end else begin
                    f:=AsRe(Y);
                    if (f<0) or (AsIm(Y)<>0) then RaiseError(InvalidValue);
-                   if f=0 then Flo:=1 else Flo:=0;
+                   Flo:=1;
+                   if f<>0 then Flo:=0;
                    Img:=0;
                  end;
                  VType:=VCplex;
@@ -1082,7 +1086,11 @@ begin
                  Img:=(f-1/f)/(fc*2+fx);
                except
                  Flo:=0;
-                 if pv^.Img>0 then Img:=1 else if pv^.Img<0 then Img:= -1 else Img:=0;
+                 Img:=1;
+                 if pv^.Img<=0 then begin
+                   Img:=0;
+                   if pv^.Img<0 then Img:= -1;
+                 end;
                end;
                VType:=VCplex;
              end;
@@ -1114,17 +1122,20 @@ begin
     pv:=Arg(-1, Context);
     case pv^.VType of
       VCplex : begin
+                 Flo:=0;
                  m:=Hypot2(pv^.Flo, pv^.Img);
                  f:=m+pv^.Flo*0.5;
-                 if f>0 then Flo:=sqrt(f) else Flo:=0;
+                 if f>0 then Flo:=sqrt(f);
+                 Img:=0;
                  f:=m-pv^.Flo*0.5;
-                 if f>0 then Img:=sqrt(f) else Img:=0;
+                 if f>0 then Img:=sqrt(f);
                  if pv^.Img<0 then Img:= -Img;
                  VType:=VCplex;
                end;
       VGap, VIGap : begin
+                      Flo:=0;
                       f:=AsLGap(pv);
-                      if f>0 then Flo:=sqrt(f) else Flo:=0;
+                      if f>0 then Flo:=sqrt(f);
                       Img:=sqrt(AsRGap(pv));
                       VType:=VGap;
                     end;
@@ -1150,10 +1161,11 @@ var pv : PValRec;
 
   function Fcbrt(const F:TRFloat):TRFloat;                             //DONE -oRFla.Func -cRev.2026.10.12: Func Fcbrt
   begin
+    Result:=0;
     if F<>0 then begin
       Result:=exp(ln(abs(F))*(1/3));
       if F<0 then Result:= -Result;
-    end else Result:=0;
+    end;
   end;
 
 begin
@@ -1405,11 +1417,12 @@ begin
   if ArgCount<>2 then RaiseError(ArgNumber);
   Result:=NewLV(Context);
   with Result^ do begin
+    Str:=@CEmptyStr.Zero;
     pv:=Arg(-2, Context);
     if pv^.VPhy<>0 then begin
       Str:=Str2Ptr(DecodePhy(pv, not AsBool(Arg(-1, Context)), f1, f2));
       PostArg(Context);
-    end else Str:=@CEmptyStr.Zero;
+    end;
     VType:=VStr;
   end;
   PostArg(pv, Context);

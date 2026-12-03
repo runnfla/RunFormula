@@ -280,7 +280,7 @@
         <EditorIndex Value="11"/>
         <TopLine Value="384"/>
         <CursorPos X="10" Y="397"/>
-        <UsageCount Value="44"/>
+        <UsageCount Value="45"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -491,7 +491,8 @@
       <Unit>
         <Filename Value="..\RunFormula\runformula.pas"/>
         <UnitName Value="RunFormula"/>
-        <CursorPos X="46" Y="67"/>
+        <TopLine Value="46"/>
+        <CursorPos Y="67"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -535,8 +536,8 @@
       <Unit>
         <Filename Value="..\RunFormula\runflaparse.inc"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="60"/>
-        <CursorPos X="25" Y="185"/>
+        <TopLine Value="9"/>
+        <CursorPos X="25" Y="28"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -550,8 +551,9 @@
       </Unit>
       <Unit>
         <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="6"/>
-        <CursorPos X="59" Y="8"/>
+        <CursorPos X="43" Y="6"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -582,7 +584,7 @@
         <Filename Value="..\Example\runflaexample.txt"/>
         <EditorIndex Value="21"/>
         <TopLine Value="143"/>
-        <CursorPos X="30" Y="167"/>
+        <CursorPos X="29" Y="167"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="Text"/>
@@ -634,10 +636,9 @@
       </Unit>
       <Unit>
         <Filename Value="..\RunFormula\runflatext.inc"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="4"/>
-        <TopLine Value="278"/>
-        <CursorPos X="42" Y="423"/>
+        <TopLine Value="398"/>
+        <CursorPos X="17" Y="423"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -664,7 +665,7 @@
         <Filename Value="..\Changelog\runflachangelog.txt"/>
         <EditorIndex Value="20"/>
         <TopLine Value="67"/>
-        <CursorPos X="41" Y="92"/>
+        <CursorPos X="26" Y="92"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="Text"/>
@@ -672,7 +673,7 @@
       <Unit>
         <Filename Value="..\RunFormula\runflaunits.inc"/>
         <EditorIndex Value="7"/>
-        <CursorPos X="63" Y="152"/>
+        <CursorPos X="55" Y="152"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -775,7 +776,7 @@
       <Unit>
         <Filename Value="..\Optional\rfvector.inc"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="41" Y="7"/>
+        <CursorPos X="56" Y="10"/>
         <UsageCount Value="28"/>
       </Unit>
       <Unit>
@@ -814,118 +815,126 @@
         <UsageCount Value="7"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="27">
+    <JumpHistory HistoryIndex="29">
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="237" Column="32" TopLine="224"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="1358" Column="36" TopLine="1340"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="273" Column="37" TopLine="260"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="1367" Column="12" TopLine="1363"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflalib.inc"/>
-        <Caret Line="515" Column="5" TopLine="502"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="1373" Column="11" TopLine="1363"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflalib.inc"/>
-        <Caret Line="847" Column="11" TopLine="834"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="1375" Column="36" TopLine="1363"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflaterm.inc"/>
-        <Caret Line="54" Column="13" TopLine="42"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runflaterm.inc"/>
-        <Caret Line="63" Column="13" TopLine="50"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runflaterm.inc"/>
-        <Caret Line="73" Column="13" TopLine="60"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runflaterm.inc"/>
-        <Caret Line="101" Column="13" TopLine="88"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runflaterm.inc"/>
-        <Caret Line="289" Column="76" TopLine="19"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="221" Column="47" TopLine="206"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runflaunits.inc"/>
-        <Caret Line="20" Column="55" TopLine="10"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runfladef.inc"/>
-        <Caret Line="229" Column="51" TopLine="122"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="90" Column="32" TopLine="77"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runflaterm.inc"/>
-        <Caret Line="447" Column="68" TopLine="434"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="1401" Column="125" TopLine="1385"/>
       </Position>
       <Position>
         <Filename Value="..\RunFormula\runformula.pas"/>
-        <Caret Line="350" Column="10" TopLine="337"/>
+        <Caret Line="67" Column="46" TopLine="55"/>
       </Position>
       <Position>
         <Filename Value="..\RunFormula\runformula.pas"/>
-        <Caret Line="366" Column="11" TopLine="353"/>
+        <Caret Line="67" Column="46" TopLine="46"/>
       </Position>
       <Position>
         <Filename Value="..\RunFormula\runflaparse.inc"/>
-        <Caret Line="184" Column="25" TopLine="172"/>
+        <Caret Line="3" Column="61"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="339" Column="47" TopLine="325"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="7" Column="48"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runfladef.inc"/>
-        <Caret Line="265" Column="47" TopLine="253"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="45" Column="122" TopLine="23"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="273" Column="52" TopLine="261"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="207" Column="21" TopLine="185"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="332" Column="38" TopLine="320"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="208" Column="21" TopLine="186"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="344" Column="31" TopLine="331"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="209" Column="9" TopLine="187"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="417" Column="19" TopLine="404"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="256" Column="60" TopLine="234"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="424" Column="19" TopLine="411"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="265" Column="22" TopLine="243"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflaunits.inc"/>
-        <Caret Line="133" Column="64" TopLine="92"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="267" Column="25" TopLine="245"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflaunits.inc"/>
-        <Caret Line="52" Column="86" TopLine="30"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="268" Column="25" TopLine="246"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflaunits.inc"/>
-        <Caret Line="152" Column="63" TopLine="139"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="278" Column="19" TopLine="256"/>
       </Position>
       <Position>
-        <Filename Value="..\RunFormula\runflatext.inc"/>
-        <Caret Line="336" TopLine="318"/>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="279" Column="20" TopLine="257"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="660" Column="23" TopLine="638"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="670" Column="41" TopLine="648"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="805" Column="24" TopLine="784"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="836" Column="23" TopLine="814"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="838" Column="34" TopLine="816"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="1434" Column="16" TopLine="1412"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="945" Column="27" TopLine="938"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="1096" Column="18" TopLine="1077"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="5" Column="54"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="311" Column="18" TopLine="295"/>
+      </Position>
+      <Position>
+        <Filename Value="..\RunFormula\runflafunc.inc"/>
+        <Caret Line="863" Column="46" TopLine="849"/>
       </Position>
     </JumpHistory>
     <RunParams>
