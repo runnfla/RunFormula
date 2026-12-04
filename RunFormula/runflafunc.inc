@@ -39,7 +39,7 @@ begin
     1 : Context.TermResult:=Arg(-1, Context);
     else RaiseError(ArgNumber);
   end;
-  raise EFlaAbort.Create('');
+  raise EFlaAbort.Create(EmptyStr);
 end;
 
 function Fla_EXIT(ArgCount:SizeInt; var Context:TContext):PValRec;     //DONE -oRFla.Func -cRev.2026.11.26: Func Fla_EXIT

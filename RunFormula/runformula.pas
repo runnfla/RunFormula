@@ -236,9 +236,10 @@ end;
 function RunFlaArgAsStr(Offset:SizeInt; Context:pointer):string;
 type PContext = ^TContext;                    //DONE -oRFla.Main -cRev.2026.04.21: Func RunFlaArgAsStr
 begin
+  Result:=EmptyStr;
   with PContext(Context)^.FuncArg do begin
     if (Offset>=0) or (Offset<(-Count)) then RaiseError(ArgNumber);
-    Result:=Str2Str(AsStr(Term(PPByte(List[Count+Offset])^, PContext(Context)^), true));
+    Result:=AsStr(Term(PPByte(List[Count+Offset])^, PContext(Context)^), true);
   end;
   PostArg(PContext(Context)^);
 end;
@@ -278,7 +279,8 @@ var Context : TContext;
         Code:=Err;
         Position:=PToken(P)^.Source;
         try
-          Value:=Str2Str(AsStr(Context.TermResult));
+          Value:=EmptyStr;
+          Value:=AsStr(Context.TermResult, true);
         except
         end;
       end;
@@ -342,7 +344,8 @@ end;
 function RunFlaExecStr(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):string;
 var R : TValRec;                                          //DONE -oRFla.Main -cRev.2026.05.03: Func RunFlaExecStr
 begin
-  Result:=Str2Str(AsStr(Exec(Fla, Error, FlaVar, @R), true));
+  Result:=EmptyStr;
+  Result:=AsStr(Exec(Fla, Error, FlaVar, @R), true);
   FreeValue(@R);
 end;
 
@@ -350,7 +353,8 @@ function RunFlaExecStr(constref Fla:string; FlaVar:TRunFlaVar=nil):string;
 var Error : TRunFlaError = (Code : Unknown);              //DONE -oRFla.Main -cRev.2026.05.03: Func RunFlaExecStr
     R : TValRec;             // prevent filling
 begin
-  Result:=Str2Str(AsStr(Exec(Fla, Error, FlaVar, @R), true));
+  Result:=EmptyStr;
+  Result:=AsStr(Exec(Fla, Error, FlaVar, @R), true);
   FreeValue(@R);
 end;
 
@@ -402,7 +406,7 @@ var Buf : array of string;
 begin
   SetRegFPU(RegFPU);
   try
-    PByte(Result):=nil;
+    Result:=EmptyStr;
     MemListInit(ClsList, SizeOf(TCls), ClsGrow);
     MemListInit(SubrList, SFlaRec, SubrGrow);
     MemListInit(DefList, SFlaRec, DefGrow);

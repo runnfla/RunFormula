@@ -370,6 +370,14 @@ begin
 
   ResultMemo.Append('Done.');
 
+
+
+  s:='qwerqewrqwe';
+  s:=Ptr2Str(p, false);
+
+
+
+
   exit;
 
 
@@ -386,19 +394,6 @@ begin
     end;
   end;
   if flg then ResultMemo.Append(Info+'OK');
-
-
-                      // !!! TEST Str2Ptr, DecStrRef
-
-
-
-                      {
-                      with PVarData(@Result)^ do begin
-              vtype:=varString;
-              vstring:=nil;
-            end;  }
-
-
 end;
 
 procedure TDemoForm.CloseButtonClick(Sender: TObject);

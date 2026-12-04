@@ -91,4 +91,5 @@ VariantError --> InvalidVariant
 - RunFlaParamAsStr function renamed to RunFlaArgAsStr
 - LoopTimeout in Releat()
 - % больше не оператор
+- fix утечка памяти в управлении строками
 

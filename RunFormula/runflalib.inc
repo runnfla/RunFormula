@@ -37,7 +37,7 @@ begin
   end;
 end;
 
-function BufZ(Lng:SizeInt):PByte; inline;                  //DONE -oRFla.Lib -cRev.2026.06.25: Inline BufZ
+function BufZ(Lng:SizeInt):PByte; inline;                  //DONE -oRFla.Lib -cRev.2026.12.04: Inline BufZ
 begin
   Result:=GetMem(Lng+1);
   Result[Lng]:=0;
@@ -47,7 +47,7 @@ end;
 
 constructor EError.Create(Code:TRunFlaErrCode);
 begin                                          //DONE -oRFla.Lib -cRev.2026.06.03: Cstr EError.Create None
-  inherited Create('');
+  inherited Create(EmptyStr);
   FCode:=Code;
   FPos:=nil;
   FToken:=nil;
@@ -55,7 +55,7 @@ end;
 
 constructor EError.Create(Code:TRunFlaErrCode; CharPos:PChar);
 begin                                          //DONE -oRFla.Lib -cRev.2026.06.03: Cstr EError.Create CharPos
-  inherited Create('');
+  inherited Create(EmptyStr);
   FCode:=Code;
   FPos:=CharPos;
   FToken:=nil;
@@ -63,7 +63,7 @@ end;
 
 constructor EError.Create(Code:TRunFlaErrCode; Token:PByte);
 begin                                          //DONE -oRFla.Lib -cRev.2026.06.03: Cstr EError.Create Token
-  inherited Create('');
+  inherited Create(EmptyStr);
   FCode:=Code;
   FPos:=nil;
   FToken:=Token;
@@ -100,31 +100,30 @@ end;
 
 // ===== Strings =====
 
-function Str2Ptr(constref S:string):PByte; inline;         //DONE -oRFla.Lib -cRev.2026.10.06: Inline Str2Ptr
+function Str2Ptr(constref S:string):PByte; inline;         //DONE -oRFla.Lib -cRev.2026.12.04: Inline Str2Ptr
 begin
   Result:=PByte(S);
   if Result=nil then Exit(@CEmptyStr.Zero);
-  if PSizeInt(Result)[-2]<0 then exit;
+  if PSizeInt(Result)[-2]>=0 then
 {$if SI = 8}
-  InterlockedIncrement64(PSizeInt(Result)[-2]);
+    InterlockedIncrement64(PSizeInt(Result)[-2]);
 {$else}
-  InterlockedIncrement(PSizeInt(Result)[-2]);
+    InterlockedIncrement(PSizeInt(Result)[-2]);
 {$endif}
 end;
 
-procedure DecStrRef(PS:PByte); inline;                     //DONE -oRFla.Lib -cRev.2026.05.03: Inline DecStrRef
+procedure DecStrRef(PS:PByte); inline;                     //DONE -oRFla.Lib -cRev.2026.12.04: Inline DecStrRef
 begin
   if PSizeInt(PS)[-2]<0 then exit;
-  if PSizeInt(PS)[-2]>1 then
 {$if SI = 8}
-    InterlockedDecrement64(PSizeInt(PS)[-2])
+  if InterlockedDecrement64(PSizeInt(PS)[-2])=0 then
 {$else}
-    InterlockedDecrement(PSizeInt(PS)[-2])
+  if InterlockedDecrement(PSizeInt(PS)[-2])=0 then
 {$endif}
-    else FreeMem(PS-SAnsiRec);
+    FreeMem(PS-SAnsiRec);
 end;
 
-function MakeStrPtr(Lng:SizeInt; PS:PByte=nil):PByte;      //DONE -oRFla.Lib -cRev.2026.06.26: Func MakeStrPtr
+function MakeStrPtr(Lng:SizeInt; PS:PByte=nil):PByte;      //DONE -oRFla.Lib -cRev.2026.12.04: Func MakeStrPtr
 var cp : TSystemCodePage = CP_ACP;
 begin
   if PS<>nil then cp:=PAnsiRec(PS-SAnsiRec)^.CodePage;
@@ -137,19 +136,16 @@ begin
   end;
 end;
 
-function Str2Str(constref S:string):string;                //DONE -oRFla.Lib -cRev.2026.03.29: Func Str2Str
-var p, d : PByte;
+function Ptr2Str(PS:PSizeInt; ToExt:boolean):string;       //DONE -oRFla.Lib -cRev.2026.12.04: Func Ptr2Str
+var L : SizeInt;
 begin
   PByte(Result):=nil;
-  p:=PByte(S);
-  if p=nil then exit;
-  dec(p, SAnsiRec);
-  with PAnsiRec(p)^ do if Ref<0 then begin
-    SetLength(Result, Len);
-    d:=PByte(Result)-SAnsiRec;
-    DataCopy(p, d, Len+(SAnsiRec+1));
-    PAnsiRec(d)^.Ref:=1;
-  end else Result:=S;
+  L:=PS[-1];
+  if L=0 then exit;
+  if ToExt and (PS[-2]<0) then begin
+    PByte(Result):=MakeStrPtr(L, PByte(PS));
+    DataCopy(PS, PByte(Result), L);
+  end else Result:=string(PS);
 end;
 
 // ===== Math =====
@@ -280,8 +276,8 @@ function PhyPlus(X, Y:SizeInt):SizeInt;                    //DONE -oRFla.Lib -cR
 var dx, dy, dr : TDPhy;
     t, i : integer;
 begin
-  dx.DI:=X;
-  dy.DI:=Y;
+  dx.DI:=X;                                     //  X := A + (B xor Z) - Z for universal PhyPlusMinus
+  dy.DI:=Y;                                     //  Z = 0 or -1
   for i:=0 to SIm1 do begin
     t:=dx.DB[i]+dy.DB[i];
     if (t>high(ShortInt)) or (t<=low(ShortInt)) then raise EError.Create(DimOver);
@@ -476,18 +472,18 @@ end;
 // ===== Text =====
 {$include runflatext.inc}
 
-function AsStr(PV:PValRec; NoneFlg:boolean=false):string;    //DONE -oRFla.Lib -cRev.2026.05.13: Func AsStr
+function AsStr(PV:PValRec; ToExt:boolean=false):string;    //DONE -oRFla.Lib -cRev.2026.05.13: Func AsStr
 var scl : TRFloat = 1;
-    ofs : TRFloat = 0;
+    ofs : TRFloat = 0;      // AsStr must be applied only to uninitialized string
     s : string;
 begin
   with PV^ do case VType of
-    VNone : if NoneFlg then PByte(Result):=nil else RaiseError(NoneDisallow);
+    VNone : if ToExt then PByte(Result):=nil else RaiseError(NoneDisallow);
     VChar : begin
-              Result:=string(MakeStrPtr(1));
-              Result[1]:=char(Int);
+              PByte(Result):=MakeStrPtr(1);
+              PByte(Result)^:=byte(Int);
             end;
-    VStr  : if Ansi[-1]<>0 then Result:=string(Str) else PByte(Result):=nil;
+    VStr  : Result:=Ptr2Str(Ansi, ToExt);
     VArr  : RaiseError(ArrDisallow);
     else
       if VPhy<>0 then s:=DecodePhy(PV, false, scl, ofs);
@@ -510,23 +506,23 @@ end;
 
 procedure AsVrt(PV:PValRec; out V:TRFVariant);             //DONE -oRFla.Lib -cRev.2026.11.09: Proc AsVrt
 begin
+  V.Str:=EmptyStr;
   with PV^ do begin;
-    PByte(V.Str):=nil;
     TVType(V.VrType):=VType;
     case VType of
       VNone  : ;
       VInt   : V.Int:=Int;
       VChar  : begin
                  V.Int:=Int;
-                 V.Str:=string(MakeStrPtr(1));
-                 V.Str[1]:=char(Int);
+                 PByte(V.Str):=MakeStrPtr(1);
+                 PByte(V.Str)^:=byte(Int);
                  V.VrType:=VrString;
                end;
       VFloat : V.Float:=Flo;
       VCplex : begin V.Float:=Flo; V.Image:=Img; end;
       VGap   : begin V.LBound:=Flo; V.RBound:=Img; end;
       VIGap  : begin V.LIntBnd:=Int; V.RIntBnd:=IBnd; end;
-      VStr   : if Ansi[-1]<>0 then V.Str:=Str2Str(string(Str)) else PByte(V.Str):=nil;
+      VStr   : V.Str:=Ptr2Str(Ansi, true);
       VArr   : RaiseError(ArrDisallow);
     end;
     V.Dim:=VPhy;
