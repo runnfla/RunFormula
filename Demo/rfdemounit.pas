@@ -370,14 +370,6 @@ begin
 
   ResultMemo.Append('Done.');
 
-
-
-  s:='qwerqewrqwe';
-  s:=Ptr2Str(p, false);
-
-
-
-
   exit;
 
 

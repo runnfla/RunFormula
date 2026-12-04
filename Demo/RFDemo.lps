@@ -20,9 +20,10 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="RFDemoUnit"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="19"/>
-        <TopLine Value="137"/>
-        <CursorPos X="63" Y="151"/>
+        <TopLine Value="366"/>
+        <CursorPos Y="373"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -527,7 +528,6 @@
       </Unit>
       <Unit>
         <Filename Value="..\RunFormula\runflalib.inc"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="3"/>
         <TopLine Value="131"/>
         <CursorPos X="56" Y="513"/>
@@ -944,15 +944,6 @@
     </RunParams>
   </ProjectSession>
   <Debugging>
-    <BreakPoints>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="rfdemounit.pas"/>
-        <Line Value="375"/>
-      </Item>
-    </BreakPoints>
     <Watches>
       <Item>
         <Expression Value="pv^.Flo"/>
