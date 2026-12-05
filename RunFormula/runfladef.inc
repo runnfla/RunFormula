@@ -243,13 +243,13 @@ const
   CVnone : TValRec = (VType : VNone; VAlloc : BC; VPhy : 0);
 
   CEmptyStr : packed record
-      AnsiRec : TAnsiRec;
-      Zero    : byte;
-    end = (AnsiRec : (CodePage : CP_ACP; ElementSize : 1;
+    AnsiRec : TAnsiRec;
+    Zero    : byte;
+  end = (AnsiRec : (CodePage : CP_ACP; ElementSize : 1;
 {$ifdef CPU64}
-      Dummy : 0;
+    Dummy : 0;
 {$endif CPU64}
-      Ref : -1; Len : 0); Zero : 0);
+    Ref : -1; Len : 0); Zero : 0);
 
   OpTokenSize = PtrUInt(@TToken(nil^).Size);
   ExprTokenSize = PtrUInt(@TToken(nil^).Index);

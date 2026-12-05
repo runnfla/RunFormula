@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Library functions
-//  Rev. 10.09.2026
+//  Rev. 5.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -472,10 +472,9 @@ end;
 // ===== Text =====
 {$include runflatext.inc}
 
-function AsStr(PV:PValRec; ToExt:boolean=false):string;    //DONE -oRFla.Lib -cRev.2026.05.13: Func AsStr
-var scl : TRFloat = 1;
-    ofs : TRFloat = 0;      // AsStr must be applied only to uninitialized string
-    s : string;
+function AsStr(PV:PValRec; ToExt:boolean=false):string;    //DONE -oRFla.Lib -cRev.2026.12.05: Func AsStr
+var scl, ofs : TRFloat;
+    s : string;             // AsStr must be applied only to uninitialized string
 begin
   with PV^ do case VType of
     VNone : if ToExt then PByte(Result):=nil else RaiseError(NoneDisallow);
@@ -487,7 +486,7 @@ begin
     VArr  : RaiseError(ArrDisallow);
     else
       if VPhy<>0 then s:=DecodePhy(PV, false, scl, ofs);
-      if (scl<>1) or (ofs<>0) then case VType of
+      if (VPhy<>0) and ((scl<>1) or (ofs<>0)) then case VType of
         VInt   : Result:=Num2Str((Int-ofs)/scl);
         VFloat : Result:=Num2Str((Flo-ofs)/scl);
         VCplex : Result:='('+Num2Str((Flo-ofs)/scl)+', '+Num2Str(Img/scl)+')';
@@ -504,13 +503,12 @@ begin
   end;
 end;
 
-procedure AsVrt(PV:PValRec; out V:TRFVariant);             //DONE -oRFla.Lib -cRev.2026.11.09: Proc AsVrt
+procedure AsVrt(PV:PValRec; out V:TRFVariant);             //DONE -oRFla.Lib -cRev.2026.12.05: Proc AsVrt
 begin
   V.Str:=EmptyStr;
   with PV^ do begin;
     TVType(V.VrType):=VType;
     case VType of
-      VNone  : ;
       VInt   : V.Int:=Int;
       VChar  : begin
                  V.Int:=Int;

@@ -281,7 +281,7 @@ begin
                         if CaseType[L^.VType, R^.VType]<>VInt then TypeDisallow(L, R);
                         LVal(L^.Int div R^.Int);
                       end;
-        TagMOD      : begin                                                  // mod %
+        TagMOD      : begin                                                  // mod
                         if CaseType[L^.VType, R^.VType]<>VInt then TypeDisallow(L, R);
                         LVal(L^.Int mod R^.Int);
                       end;

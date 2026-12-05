@@ -44,6 +44,7 @@ type
     ParseButton: TButton;
     Label1: TLabel;
     FlaSynEdit: TSynEdit;
+    procedure FormShow(Sender: TObject);
     procedure LoopButtonClick(Sender: TObject);
     procedure ParseButtonClick(Sender: TObject);
     procedure ExecButtonClick(Sender: TObject);
@@ -65,7 +66,6 @@ uses
 
 {$R *.lfm}
 
-{$include ../RunFormula/runflamsg.inc}
 {$include ../RunFormula/runfladef.inc}
 {$include ../RunFormula/runflalib.inc}
 {$include ../RunFormula/runflaunits.inc}
@@ -117,7 +117,7 @@ const TagName : array[TTag] of string = (
   'Phy');
 
 procedure MyRunFlaVar(constref Name:string; var VrtResult:TRFVariant; var Save:boolean);
-var V : TValRec;
+var v : TValRec;
     s : string;
 begin
   Save:=false;
@@ -131,12 +131,12 @@ begin
     VrtResult.VrType:=VrString;
     exit;
   end;
-  ParseValue(PChar(s), PChar(s)+length(s), @V);
-  with V do begin
+  ParseValue(PChar(s), PChar(s)+length(s), @v);
+  with v do begin
     TVType(VrtResult.VrType):=VType;
     case VType of
       VInt   : VrtResult.Int:=Int;
-      VChar  : VrtResult.Str:=char(Int);
+      VChar  : begin VrtResult.Str:=char(Int); VrtResult.VrType:=VrString; end;
       VFloat : VrtResult.Float:=Flo;
       VCplex : begin VrtResult.Float:=Flo; VrtResult.Image:=Img; end;
       VGap   : begin VrtResult.LBound:=Flo; VrtResult.RBound:=Img; end;
@@ -259,6 +259,16 @@ begin
   ResultMemo.Append(S);
 end;
 
+procedure TDemoForm.FormShow(Sender: TObject);
+var UnitDesc : TUnitDesc;
+    PrefAbbr : TPrefAbbr;
+begin
+  MemListInit(UnitList, SizeOf(TUnitDesc), UnitDescGrow);
+  for UnitDesc in DimUnits do PUnitDesc(MemListAdd(UnitList))^:=UnitDesc;
+  MemListInit(PrefList, SizeOf(TPrefAbbr), PrefAbbrGrow);
+  for PrefAbbr in UnitPrefixes do PPrefAbbr(MemListAdd(PrefList))^:=PrefAbbr;
+end;
+
 procedure TDemoForm.ExecButtonClick(Sender: TObject);
 var FlaError : TRunFlaError;
     s : string;
@@ -268,14 +278,17 @@ begin
   ResultMemo.Clear;
   if VrtCheckBox.Checked then begin
     RunFlaExecVrt(RunFlaParse(FlaSynEdit.Text, FlaError), vrt, FlaError, @MyRunFlaVar);
-    with vrt do case VrType of
-      VrNone   : s:='';
-      VrInt    : s:=IntToStr(Int);
-      VrFloat  : s:=FloatToStr(Float);
-      VrCplex  : s:='('+FloatToStr(Float)+', '+FloatToStr(Image)+')';
-      VrRange  : s:='['+FloatToStr(LBound)+':'+FloatToStr(RBound)+']';
-      VrIntRng : s:='('+IntToStr(LIntBnd)+':'+IntToStr(RIntBnd)+']';
-      VrString : s:=Str;
+    with vrt do begin
+      case VrType of
+        VrNone   : s:='None';
+        VrInt    : s:='Int: '+IntToStr(Int);
+        VrFloat  : s:='Float: '+FloatToStr(Float);
+        VrCplex  : s:='Cplex: ('+FloatToStr(Float)+', '+FloatToStr(Image)+')';
+        VrRange  : s:='Range: ['+FloatToStr(LBound)+':'+FloatToStr(RBound)+']';
+        VrIntRng : s:='Int range: ['+IntToStr(LIntBnd)+':'+IntToStr(RIntBnd)+']';
+        VrString : if PByte(Str)<>nil then s:='String: "'+Str+'"' else s:='Empty string'
+      end;
+      if Dim<>0 then s:=s+', Dim: '+IntToHex(Dim);
     end;
   end else s:=RunFlaExecStr(RunFlaParse(FlaSynEdit.Text, FlaError), FlaError, @MyRunFlaVar);
   with FlaError do if Code<>OK then begin
