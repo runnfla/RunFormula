@@ -15,7 +15,7 @@
 //  for full license information.
 //******************************************************
 
-// TODO -oRFla.Term -cRev.2026.07.10: Review Concal function
+// TODO -oRFla.Term -cRev.2026.00.00:
 
 procedure FreeTerm(PV:PValRec); inline;                        //DONE -oRFla.Term -cRev.2026.04.18: Inline FreeTerm
 begin                              // like PostArg
@@ -70,11 +70,12 @@ var L : PValRec = @CVnone;        // init VMode
     end;
   end;
 
-  procedure LVal(B:boolean);                                   //DONE -oRFla.Term -cRev.2026.10.16: Proc LVal Bool
+  procedure LVal(B:boolean);                                   //DONE -oRFla.Term -cRev.2026.12.06: Proc LVal Bool
   begin
     FreeLR;
     with L^ do begin
-      if B then Int:= -1 else Int:=0;
+      Int:=0;
+      if B then Int:= -1;
       VType:=VInt;
     end;
   end;

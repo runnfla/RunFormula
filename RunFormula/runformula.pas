@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
-//  Version 0.2c
-//  Released at 28.09.2026
+//  Version 1.0RC1
+//  Released at 6.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -359,7 +359,7 @@ begin
 end;
 
 procedure RunFlaExecVrt(constref Fla:string; out VrtResult:TRFVariant; FlaVar:TRunFlaVar=nil);
-var Error : TRunFlaError = (Code : Unknown);              //DONE -oRFla.Main -cRev.2026.00.00: Proc RunFlaExecVrt
+var Error : TRunFlaError = (Code : Unknown);              //DONE -oRFla.Main -cRev.2026.09.30: Proc RunFlaExecVrt
     R : TValRec;             // prevent filling
 begin
   AsVrt(Exec(Fla, Error, FlaVar, @R), VrtResult);
@@ -367,7 +367,7 @@ begin
 end;
 
 procedure RunFlaExecVrt(constref Fla:string; out VrtResult:TRFVariant; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil);
-var R : TValRec;                                          //DONE -oRFla.Main -cRev.2026.00.00: Proc RunFlaExecVrt
+var R : TValRec;                                          //DONE -oRFla.Main -cRev.2026.09.30: Proc RunFlaExecVrt
 begin
   AsVrt(Exec(Fla, Error, FlaVar, @R), VrtResult);
   FreeValue(@R);
@@ -525,7 +525,7 @@ end;
 {$include runflaopt.inc}
 {$undef runfla_optfunc}
 
-procedure Init;                                           //DONE -oRFla.Main -cRev.2026.00.00: Proc Init
+procedure Init;                                           //DONE -oRFla.Main -cRev.2026.09.30: Proc Init
 var UnitDesc : TUnitDesc;
     PrefAbbr : TPrefAbbr;
 begin

@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Built-in functions
-//  Rev. 3.12.2026
+//  Rev. 4.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -15,7 +15,8 @@
 //  for full license information.
 //******************************************************
 
-// TODO -oRFla.Func -cRev.2026.00.00: make salt()
+// TODO -oRFla.Func -cRev.2026.12.05: make salt()
+// TODO -oRFla.Func -cRev.2026.12.05: make pown or ipow([-2:2], 3) - power of an interval to an integer
 
 function GetTimeout(IsArg:boolean; var Context:TContext):SizeInt;      //DONE -oRFla.Func -cRev.2026.11.25: Func GetTimeout
 begin

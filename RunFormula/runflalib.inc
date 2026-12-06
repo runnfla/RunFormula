@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Library functions
-//  Rev. 5.12.2026
+//  Rev. 6.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -123,7 +123,7 @@ begin
     FreeMem(PS-SAnsiRec);
 end;
 
-function MakeStrPtr(Lng:SizeInt; PS:PByte=nil):PByte;      //DONE -oRFla.Lib -cRev.2026.12.04: Func MakeStrPtr
+function MakeStrPtr(Lng:SizeInt; PS:PByte=nil):PByte;      //DONE -oRFla.Lib -cRev.2026.12.06: Func MakeStrPtr
 var cp : TSystemCodePage = CP_ACP;
 begin
   if PS<>nil then cp:=PAnsiRec(PS-SAnsiRec)^.CodePage;
@@ -132,7 +132,7 @@ begin
     ElementSize:=1;
     Ref:=1;
     Len:=Lng;
-    Result:=PByte(@Len)+SI;
+    Result:=PByte(@CodePage)+SAnsiRec;
   end;
 end;
 
