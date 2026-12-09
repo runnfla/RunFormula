@@ -444,18 +444,14 @@ begin
   end;
 end;
 
-function DoRunFlaVar(I:SizeInt):PValRec;                       //DONE -oRFla.Term -cRev.2026.11.09: Func DoRunFlaVar
-var v : TRFVariant = (VrType : VrNone; Dummy : 0; Dim : 0; Str : '');
+function DoRunFlaVar(I:SizeInt):PValRec;                       //DONE -oRFla.Term -cRev.2026.12.07: Func DoRunFlaVar
 begin                                                   // not inline
   flg:=true;
-  with Context do RunFlaVar(string(VarTable+PSizeInt(VarTable)[I]), v, flg);
-  Result:=Vrt2Val(v);
+  with Context do Result:=Vrt2Val(RunFlaVar(string(VarTable+PSizeInt(VarTable)[I]), flg));
 end;
 
-function DoUserFunc(UFunc:TRunFlaFunc; I:SizeInt; P:pointer):PValRec;   //DONE -oRFla.Term -cRev.2026.11.09: Func DoUserFunc
-var v : TRFVariant = (VrType : VrNone; Dummy : 0; Dim : 0; Str : '');
+function DoUserFunc(UFunc:TRunFlaFunc; I:SizeInt; P:pointer):PValRec;   //DONE -oRFla.Term -cRev.2026.12.07: Func DoUserFunc
 begin                                                   // not inline
-  UFunc(I, P, v);
-  Result:=Vrt2Val(v);
+  Result:=Vrt2Val(UFunc(I, P));
 end;
 

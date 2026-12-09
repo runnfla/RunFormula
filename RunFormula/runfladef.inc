@@ -126,7 +126,7 @@ const
   SIm1 = SI-1;
   Sint = SizeOf(integer);
   SPtr = SizeOf(pointer);
-  SRFloat = SizeOf(TRFloat);
+  SFlo = SizeOf(TRFloat);
   FALI = abs(TRFloat(LI));
   Cpi = 3.14159265358979323846;
   Celr = 2.71828182845904523536;

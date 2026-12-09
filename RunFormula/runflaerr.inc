@@ -65,9 +65,13 @@ type
     LoopTimeOut        // Loop TimeOut
   );
 
-  TRunFlaError = packed record
+  TRunFlaError = record
     Code : TRunFlaErrCode;
     Position : integer;
-    Value : string;
+    Last : record
+      VType : integer;
+      Dim : SizeInt;
+      Val, Img : TRFloat;
+    end;
   end;
 

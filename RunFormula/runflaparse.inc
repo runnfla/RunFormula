@@ -21,8 +21,13 @@
 procedure FillError(Err:TRunFlaErrCode; P:pointer=nil);   //DONE -oRFla.Parse -cRev.2026.05.01: Proc FillError
 begin
   if (Err<>OK) and (RunFlaErrCode=OK) then RunFlaErrCode:=Err;
+  with Error.Last do begin
+    VType:=0;
+    Dim:=0;
+    Val:=0;
+    Img:=0;
+  end;
   with Error do begin
-    Value:=EmptyStr;
     Position:=0;
     Code:=Err;
     if Code=OK then exit;
@@ -183,8 +188,8 @@ var vr : TValRec;
     case V.VType of
       VNone        : L:=PtrUint(@TToken(nil^).ValRec.Int);
       VInt, VChar  : L:=PtrUint(@TToken(nil^).ValRec.Int)+SI;
-      VFloat       : L:=PtrUint(@TToken(nil^).ValRec.Flo)+SRFloat;
-      VCplex, VGap : L:=PtrUint(@TToken(nil^).ValRec.Img)+SRFloat;
+      VFloat       : L:=PtrUint(@TToken(nil^).ValRec.Flo)+SFlo;
+      VCplex, VGap : L:=PtrUint(@TToken(nil^).ValRec.Img)+SFlo;
       VIGap        : L:=PtrUint(@TToken(nil^).ValRec.IBnd)+SI;
       //    VStr   : begin TextToken(PChar(V.Str), V.Ansi[-1]); exit; end;
     end;

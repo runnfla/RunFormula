@@ -16,7 +16,7 @@
 //******************************************************
 
 // TODO -oRFla.Func -cRev.2026.12.05: make salt()
-// TODO -oRFla.Func -cRev.2026.12.05: make pown or ipow([-2:2], 3) - power of an interval to an integer
+// TODO -oRFla.Func -cRev.2026.12.05: make pown or ipow([-2:2], 3) - power of an interval to an integer --> AddOn
 
 function GetTimeout(IsArg:boolean; var Context:TContext):SizeInt;      //DONE -oRFla.Func -cRev.2026.11.25: Func GetTimeout
 begin
@@ -135,6 +135,7 @@ begin
     PostArg(Context);
     if not b then break;
     PostArg(Result, Context);
+    if (tout<>0) and ((SizeInt(GetTickCount64)-tout)>=0) then RaiseError(LoopTimeOut);
     Result:=Arg(ArgCount+1, Context);
     with Context do case Flow of
       EXT : break;
@@ -144,7 +145,6 @@ begin
             end;
       CON : Flow:=NML;
     end;
-    if (tout<>0) and ((SizeInt(GetTickCount64)-tout)>=0) then RaiseError(LoopTimeOut);
   until false;
 end;
 
@@ -161,6 +161,7 @@ begin
     VType:=VInt;
     VAlloc:=RV;
     repeat
+      if (tout<>0) and ((SizeInt(GetTickCount64)-tout)>=0) then RaiseError(LoopTimeOut);
       Result:=Arg(ArgCount+1, Context);
       with Context do case Flow of
         EXT : break;
@@ -173,7 +174,6 @@ begin
       if Int>=bnd then break;
       PostArg(Context);       // no need to free pv since it's a variable
       inc(Int);
-      if (tout<>0) and ((SizeInt(GetTickCount64)-tout)>=0) then RaiseError(LoopTimeOut);
     until false;
     VAlloc:=VP;
   end;
@@ -648,9 +648,9 @@ end;
 
 function Fla_SIGNIF(ArgCount:SizeInt; var Context:TContext):PValRec;   //DONE -oRFla.Func -cRev.2026.11.25: Func Fla_SIGNIF
 const
-{$if SRFloat = 4}  k = 27; k1 = 1E+27; k2 = 1E-27; tr = -38;   mxf = 1.7E+7;  {$endif}
-{$if SRFloat = 8}  k = 36; k1 = 1E+36; k2 = 1E-36; tr = -308;  mxf = 9.1E+15; {$endif}
-{$if SRFloat = 10} k = 39; k1 = 1E+39; k2 = 1E-39; tr = -4932; mxf = 1.9E+19; {$endif}
+{$if SFlo = 4}  k = 27; k1 = 1E+27; k2 = 1E-27; tr = -38;   mxf = 1.7E+7;  {$endif}
+{$if SFlo = 8}  k = 36; k1 = 1E+36; k2 = 1E-36; tr = -308;  mxf = 9.1E+15; {$endif}
+{$if SFlo = 10} k = 39; k1 = 1E+39; k2 = 1E-39; tr = -4932; mxf = 1.9E+19; {$endif}
 var pv : PValRec;                 // k = - (-324 - (max digits-1) + 308)
     f, m, mf : TRFloat;           // max digits = 21
     n : SizeInt;
@@ -1353,8 +1353,8 @@ begin
   PostArg(Context);
   Result:=NewLV(Context);
   with Result^ do begin
-    Int:= -1;
-    if phy<>0 then Int:=0;
+    Int:=0;
+    if phy=0 then Int:= -1;
     VType:=VInt;
   end;
 end;
@@ -1431,59 +1431,59 @@ end;
 
 procedure FuncRegister;                                                //DONE -oRFla.Func -cRev.2026.12.03: Proc FuncRegister
 begin
-  FuncReg('abort', @Fla_ABORT);
-  FuncReg('exit', @Fla_EXIT);
-  FuncReg('break', @Fla_BREAK);
-  FuncReg('continue', @Fla_CONTINUE);
-  FuncReg('if', @Fla_IF);
+  FuncReg('abort', @Fla_ABORT);           //
+  FuncReg('exit', @Fla_EXIT);             //
+  FuncReg('break', @Fla_BREAK);           //
+  FuncReg('continue', @Fla_CONTINUE);     //
+  FuncReg('if', @Fla_IF);                 //
   FuncReg('in', @Fla_IN);
-  FuncReg('case', @Fla_CASE);
-  FuncReg('repeat', @Fla_REPEAT);
-  FuncReg('for', @Fla_FOR);
-  FuncReg('type', @Fla_TYPE);
-  FuncReg('tick', @Fla_TICK);
-  FuncReg('re', @Fla_RE);
-  FuncReg('im', @Fla_IM);
-  FuncReg('cplex', @Fla_CPLEX);
-  FuncReg('arg', @Fla_ARG);
-  FuncReg('conj', @Fla_CONJ);
-  FuncReg('rect', @Fla_RECT);
-  FuncReg('left', @Fla_LEFT);
-  FuncReg('right', @Fla_RIGHT);
-  FuncReg('margin', @Fla_MARGIN);
-  FuncReg('range', @Fla_RANGE);
-  FuncReg('ball', @Fla_BALL);
-  FuncReg('span', @Fla_SPAN);
-  FuncReg('frac', @Fla_FRAC);
-  FuncReg('trunc', @Fla_TRUNC);
-  FuncReg('floor', @Fla_FLOOR);
-  FuncReg('ceil', @Fla_CEIL);
-  FuncReg('round', @Fla_ROUND);
-  FuncReg('signif', @Fla_SIGNIF);
+  FuncReg('case', @Fla_CASE);             //
+  FuncReg('repeat', @Fla_REPEAT);         //
+  FuncReg('for', @Fla_FOR);               //
+  FuncReg('type', @Fla_TYPE);             //
+  FuncReg('tick', @Fla_TICK);             //
+  FuncReg('re', @Fla_RE);                 //
+  FuncReg('im', @Fla_IM);                 //
+  FuncReg('cplex', @Fla_CPLEX);           //
+  FuncReg('arg', @Fla_ARG);               //
+  FuncReg('conj', @Fla_CONJ);             //
+  FuncReg('rect', @Fla_RECT);             //
+  FuncReg('left', @Fla_LEFT);             //
+  FuncReg('right', @Fla_RIGHT);           //
+  FuncReg('margin', @Fla_MARGIN);         //
+  FuncReg('range', @Fla_RANGE);           //
+  FuncReg('ball', @Fla_BALL);             //
+  FuncReg('span', @Fla_SPAN);             // --> AddOn
+  FuncReg('frac', @Fla_FRAC);             //
+  FuncReg('trunc', @Fla_TRUNC);           //
+  FuncReg('floor', @Fla_FLOOR);           //
+  FuncReg('ceil', @Fla_CEIL);             //
+  FuncReg('round', @Fla_ROUND);           //
+  FuncReg('signif', @Fla_SIGNIF);         //
   FuncReg('sign', @Fla_SIGN);
-  FuncReg('length', @Fla_LENGTH);
-  FuncReg('string', @Fla_STRING);
-  FuncReg('hexstr', @Fla_HEXSTR);
-  FuncReg('find', @Fla_FIND);
-  FuncReg('substr', @Fla_SUBSTR);
-  FuncReg('val', @Fla_VAL);
-  FuncReg('exp', @Fla_EXP);
-  FuncReg('ln', @Fla_LN);
-  FuncReg('pow', @Fla_POW);
-  FuncReg('log', @Fla_LOG);
-  FuncReg('sin', @Fla_SIN);
-  FuncReg('cos', @Fla_COS);
-  FuncReg('tan', @Fla_TAN);
-  FuncReg('sqrt', @Fla_SQRT);
-  FuncReg('cbrt', @Fla_CBRT);
-  FuncReg('arctan', @Fla_ARCTAN);
-  FuncReg('abs', @Fla_ABS);
-  FuncReg('hypot', @Fla_HYPOT);
-  FuncReg('char', @Fla_CHAR);
+  FuncReg('length', @Fla_LENGTH);         //
+  FuncReg('string', @Fla_STRING);         //
+  FuncReg('hexstr', @Fla_HEXSTR);         //
+  FuncReg('find', @Fla_FIND);             //
+  FuncReg('substr', @Fla_SUBSTR);         //
+  FuncReg('val', @Fla_VAL);               //
+  FuncReg('exp', @Fla_EXP);               //
+  FuncReg('ln', @Fla_LN);                 //
+  FuncReg('pow', @Fla_POW);               //
+  FuncReg('log', @Fla_LOG);               //
+  FuncReg('sin', @Fla_SIN);               //
+  FuncReg('cos', @Fla_COS);               //
+  FuncReg('tan', @Fla_TAN);               //
+  FuncReg('sqrt', @Fla_SQRT);             //
+  FuncReg('cbrt', @Fla_CBRT);             //
+  FuncReg('arctan', @Fla_ARCTAN);         //
+  FuncReg('abs', @Fla_ABS);               //
+  FuncReg('hypot', @Fla_HYPOT);           // --> AddOn
+  FuncReg('char', @Fla_CHAR);             //
   FuncReg('compare', @Fla_COMPARE);
-  FuncReg('match', @Fla_MATCH);
-  FuncReg('qty', @Fla_QTY);
-  FuncReg('conv', @Fla_CONV);
+  FuncReg('match', @Fla_MATCH);           //
+  FuncReg('qty', @Fla_QTY);               //
+  FuncReg('conv', @Fla_CONV);             //
   FuncReg('unitstr', @Fla_UNITSTR);
 end;
 

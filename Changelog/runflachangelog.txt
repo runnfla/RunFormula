@@ -92,4 +92,5 @@ VariantError --> InvalidVariant
 - LoopTimeout in Releat()
 - % больше не оператор
 - fix утечка памяти в управлении строками
+- формат Last инфорамации в Error
 

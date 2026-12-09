@@ -505,13 +505,13 @@ end;
 
 procedure AsVrt(PV:PValRec; out V:TRFVariant);             //DONE -oRFla.Lib -cRev.2026.12.05: Proc AsVrt
 begin
-  V.Str:=EmptyStr;
   with PV^ do begin;
     TVType(V.VrType):=VType;
-    case VType of
+    case TVType(V.VrType) of
       VInt   : V.Int:=Int;
       VChar  : begin
                  V.Int:=Int;
+                 V.Str:=EmptyStr;
                  PByte(V.Str):=MakeStrPtr(1);
                  PByte(V.Str)^:=byte(Int);
                  V.VrType:=VrString;
@@ -520,7 +520,10 @@ begin
       VCplex : begin V.Float:=Flo; V.Image:=Img; end;
       VGap   : begin V.LBound:=Flo; V.RBound:=Img; end;
       VIGap  : begin V.LIntBnd:=Int; V.RIntBnd:=IBnd; end;
-      VStr   : V.Str:=Ptr2Str(Ansi, true);
+      VStr   : begin
+                 V.Str:=EmptyStr;
+                 V.Str:=Ptr2Str(Ansi, true);
+               end;
       VArr   : RaiseError(ArrDisallow);
     end;
     V.Dim:=VPhy;

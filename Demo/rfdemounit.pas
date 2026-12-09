@@ -116,39 +116,40 @@ const TagName : array[TTag] of string = (
   'Power',
   'Phy');
 
-procedure MyRunFlaVar(constref Name:string; var VrtResult:TRFVariant; var Save:boolean);
+function MyRunFlaVar(constref Name:string; var Save:boolean):TRFVariant;
 var v : TValRec;
     s : string;
 begin
   Save:=false;
   s:=InputBox('Get value for variable: '+Name, '', '');
   if length(s)=0 then begin
-    VrtResult.VrType:=VrNone;
+    Result.VrType:=VrNone;
     exit;
   end;
   if s[1]=#$27 then begin
-    VrtResult.Str:=RightStr(s, length(s)-1);
-    VrtResult.VrType:=VrString;
+    Result.Str:=RightStr(s, length(s)-1);
+    Result.VrType:=VrString;
     exit;
   end;
   ParseValue(PChar(s), PChar(s)+length(s), @v);
   with v do begin
-    TVType(VrtResult.VrType):=VType;
+    TVType(Result.VrType):=VType;
     case VType of
-      VInt   : VrtResult.Int:=Int;
-      VChar  : begin VrtResult.Str:=char(Int); VrtResult.VrType:=VrString; end;
-      VFloat : VrtResult.Float:=Flo;
-      VCplex : begin VrtResult.Float:=Flo; VrtResult.Image:=Img; end;
-      VGap   : begin VrtResult.LBound:=Flo; VrtResult.RBound:=Img; end;
-      VIGap  : begin VrtResult.LIntBnd:=Int; VrtResult.RIntBnd:=IBnd; end
+      VInt   : Result.Int:=Int;
+      VChar  : begin Result.Str:=char(Int); Result.VrType:=VrString; end;
+      VFloat : Result.Float:=Flo;
+      VCplex : begin Result.Float:=Flo; Result.Image:=Img; end;
+      VGap   : begin Result.LBound:=Flo; Result.RBound:=Img; end;
+      VIGap  : begin Result.LIntBnd:=Int; Result.RIntBnd:=IBnd; end
     end;
-    VrtResult.Dim:=VPhy;
+    Result.Dim:=VPhy;
   end;
 end;
 
-procedure AppendResult(ArgCount:SizeInt; Context:pointer; var VrtResult:TRFVariant);
+function AppendResult(ArgCount:SizeInt; Context:pointer):TRFVariant;
 begin
   DemoForm.ResultMemo.Text:=DemoForm.ResultMemo.Text+RunFlaArgAsStr(-1, Context);
+  Result.VrType:=VrNone;
 end;
 
 procedure TDemoForm.ParseButtonClick(Sender: TObject);
@@ -272,13 +273,11 @@ end;
 procedure TDemoForm.ExecButtonClick(Sender: TObject);
 var FlaError : TRunFlaError;
     s : string;
-    vrt : TRFVariant;
 begin
   RunFlaFuncReg('appendresult', @AppendResult);
   ResultMemo.Clear;
-  if VrtCheckBox.Checked then begin
-    RunFlaExecVrt(RunFlaParse(FlaSynEdit.Text, FlaError), vrt, FlaError, @MyRunFlaVar);
-    with vrt do begin
+  if VrtCheckBox.Checked then
+    with RunFlaExecVrt(RunFlaParse(FlaSynEdit.Text, FlaError), FlaError, @MyRunFlaVar) do begin
       case VrType of
         VrNone   : s:='None';
         VrInt    : s:='Int: '+IntToStr(Int);
@@ -289,11 +288,9 @@ begin
         VrString : if PByte(Str)<>nil then s:='String: "'+Str+'"' else s:='Empty string'
       end;
       if Dim<>0 then s:=s+', Dim: '+IntToHex(Dim);
-    end;
-  end else s:=RunFlaExecStr(RunFlaParse(FlaSynEdit.Text, FlaError), FlaError, @MyRunFlaVar);
+    end else s:=RunFlaExecStr(RunFlaParse(FlaSynEdit.Text, FlaError), FlaError, @MyRunFlaVar);
   with FlaError do if Code<>OK then begin
-    ResultMemo.Text:='ERROR at Position '+IntToStr(Position)+': '+RunFlaErrorMsg[Code].ErrMsg+
-    ' "'+Value+'"';
+    ResultMemo.Text:='ERROR at Position '+IntToStr(Position)+': '+RunFlaErrorMsg[Code].ErrMsg;
     FlaSynEdit.SelStart:=Position+1;
     FlaSynEdit.SelEnd:=Position+2;
     exit;
@@ -371,7 +368,7 @@ begin
   ResultMemo.Append('Size of SizeInt = '+IntToStr(SI));
   ResultMemo.Append('Size of integer = '+IntToStr(Sint));
   ResultMemo.Append('Size of pointer = '+IntToStr(SPtr));
-  ResultMemo.Append('Size of TRFloat = '+IntToStr(SRFloat));
+  ResultMemo.Append('Size of TRFloat = '+IntToStr(SFlo));
   ResultMemo.Append('Size of TTag = '+IntToStr(SizeOf(TTag)));
   ResultMemo.Append('Size of TAnsiRec = '+IntToStr(SAnsiRec));
   ResultMemo.Append('Size of TValRec = '+IntToStr(SValRec));

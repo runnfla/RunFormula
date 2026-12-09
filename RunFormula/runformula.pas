@@ -1,13 +1,13 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
-//  Version 1.0RC1
-//  Released at 6.12.2026
+//  Version 1.0 RC2
+//  Released at 9.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
 
 //  Filename: runformula.pas
-//  Source Code: Object Pascal / FPC
+//  Source Code: Object Pascal / FPC 3.2.0
 //  Compatible: Lazarus 4.2 x64 win10 linux
 
 //  Copyright (C) 2026 Alexander Torubarov
@@ -20,41 +20,49 @@
 // TODO -oRFla.Main -cRev.2026.11.16: make Global()
 // TODO -oRFla.Main -cRev.2026.11.16: move runflamsg.inc to opt file
 // TODO -oRFla.Main -cRev.2026.11.16: make RO flag in TRunFlaVar
+// TODO -oRFla.Main -cRev.2026.11.16: review $IMPLICITEXCEPTIONS OFF
 
 unit RunFormula;
 
 {$mode ObjFPC}{$H+}
+{$modeswitch advancedrecords}
+{$ifndef CPU16} {$Z4} {$else} {$Z2} {$endif}      // minimum enumeration type size
 
 interface
 
 type
   TRFloat = Double;             // or Extended... or Single...
 
-  TRFVariant = record
+  TRFVariant = packed record
     VrType : (VrNone=0, VrInt=1, VrFloat=3, VrCplex=5, VrRange=6, VrIntRng=7, VrString=8);
     Dummy  : integer;
     Dim    : SizeInt;
     Str    : string;
+    class operator Copy(constref aSrc:TRFVariant; var aDst:TRFVariant);
+    class operator Initialize(var aRec:TRFVariant);
     case byte of
       0 : (Int : SizeInt);
       1 : (Float, Image : TRFloat);
       2 : (LBound, RBound : TRFloat);
       3 : (LIntBnd, RIntBnd : SizeInt);
+{$if SizeOf(TRFloat) >= (SizeOf(SizeInt) * 2)}
+      4 : (D1, D2, D3, D4 : SizeInt);
+{$endif}
   end;
 
-  TRunFlaVar = procedure(constref Name:string; var VrtResult:TRFVariant; var Save:boolean);
-  TRunFlaFunc = procedure(ArgCount:SizeInt; Context:pointer; var VrtResult:TRFVariant);
+  TRunFlaVar = function(constref Name:string; var Save:boolean):TRFVariant;
+  TRunFlaFunc = function(ArgCount:SizeInt; Context:pointer):TRFVariant;
 
 {$include runflaerr.inc}
 {$include runflamsg.inc}
 
-function RunFlaParse(constref Fla:string; out Error:TRunFlaError):string;
 function RunFlaParse(constref Fla:string):string;
-function RunFlaExecStr(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):string;
+function RunFlaParse(constref Fla:string; out Error:TRunFlaError):string;
 function RunFlaExecStr(constref Fla:string; FlaVar:TRunFlaVar=nil):string;
-procedure RunFlaExecVrt(constref Fla:string; out VrtResult:TRFVariant; FlaVar:TRunFlaVar=nil);
-procedure RunFlaExecVrt(constref Fla:string; out VrtResult:TRFVariant; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil);
-procedure RunFlaArg(Offset:SizeInt; Context:pointer; out VrtResult:TRFVariant);
+function RunFlaExecStr(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):string;
+function RunFlaExecVrt(constref Fla:string; FlaVar:TRunFlaVar=nil):TRFVariant;
+function RunFlaExecVrt(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):TRFVariant;
+function RunFlaArg(Offset:SizeInt; Context:pointer):TRFVariant;
 function RunFlaArgAsStr(Offset:SizeInt; Context:pointer):string;
 procedure RunFlaRaise(ErrCode:TRunFlaErrCode);
 function RunFlaFuncReg(constref Name:string; Func:TRunFlaFunc):TRunFlaErrCode;
@@ -71,7 +79,6 @@ implementation
 {$R-}                           // switch off range checking
 {$Q-}                           // switch off overflow checking
 {$T-}                           // untyped address operator
-{$Z4}                           // Minimum enumeration type size
 {$pointermath on}               // allow use of pointer math
 {$inline on}
 
@@ -84,6 +91,41 @@ uses SysUtils
 
 {$include runfladef.inc}
 {$include runflalib.inc}
+
+class operator TRFVariant.Copy(constref aSrc:TRFVariant; var aDst:TRFVariant);
+begin                                                    //DONE -oRFla.Main -cRev.2026.12.08: ClassOp TRFVariant.Copy
+  with aDst do begin
+    VrType:=aSrc.VrType;
+    Dim:=aSrc.Dim;
+{$if (SI = 2) and (SFlo = 10)}
+    Float:=aSrc.Float;
+{$endif}
+{$if (SFlo > (SI * 2)) or (SFlo = 10)}
+    Image:=aSrc.Image;
+{$endif}
+{$if SFlo >= (SI * 2)}
+    D3:=aSrc.D3;
+    D4:=aSrc.D4;
+{$endif}
+    Int:=aSrc.Int;
+    RIntBnd:=aSrc.RIntBnd;
+    if PByte(aSrc.Str)<>nil then Str:=aSrc.Str;
+  end;
+end;
+
+class operator TRFVariant.Initialize(var aRec:TRFVariant);      //DONE -oRFla.Main -cRev.2026.12.08: ClassOp TRFVariant.Initialize
+begin
+  with aRec do begin
+    VrType:=VrNone;
+    Dim:=0;
+{$if (SI = 2) and (SFlo = 10)}
+    Float:=0;
+{$endif}
+{$if (SFlo > (SI * 2)) or (SFlo = 10)}
+    Image:=0;
+{$endif}
+  end;
+end;
 
 function Term(Pnt:PByte; var Context:TContext):PValRec;         //DONE -oRFla.Main -cRev.2026.04.28: Func Term
 var lst : PMemList;
@@ -223,12 +265,12 @@ begin                                         //DONE -oRFla.Main -cRev.2026.04.2
   with Context.FuncArg do Result:=Term(PPByte(List[Count+Offset])^, Context);
 end;
 
-procedure RunFlaArg(Offset:SizeInt; Context:pointer; out VrtResult:TRFVariant);
+function RunFlaArg(Offset:SizeInt; Context:pointer):TRFVariant;
 type PContext = ^TContext;                    //DONE -oRFla.Main -cRev.2026.04.21: Proc RunFlaArg
 begin
   with PContext(Context)^.FuncArg do begin
     if (Offset>=0) or (Offset<(-Count)) then RaiseError(ArgNumber);
-    AsVrt(Term(PPByte(List[Count+Offset])^, PContext(Context)^), VrtResult);
+    AsVrt(Term(PPByte(List[Count+Offset])^, PContext(Context)^), Result);
   end;
   PostArg(PContext(Context)^);
 end;
@@ -278,10 +320,16 @@ var Context : TContext;
       with Error do if Code=OK then begin
         Code:=Err;
         Position:=PToken(P)^.Source;
-        try
-          Value:=EmptyStr;
-          Value:=AsStr(Context.TermResult, true);
-        except
+        with Context.TermResult^ do begin
+          Last.VType:=integer(VType);
+          if TVType(Last.VType) in VIGapTypes then begin
+            Last.Val:=Int;
+            Last.Img:=IBnd;
+          end else begin
+            Last.Val:=Flo;
+            Last.Img:=Img;
+          end;
+          Last.Dim:=VPhy;
         end;
       end;
     end;
@@ -358,18 +406,18 @@ begin
   FreeValue(@R);
 end;
 
-procedure RunFlaExecVrt(constref Fla:string; out VrtResult:TRFVariant; FlaVar:TRunFlaVar=nil);
+function RunFlaExecVrt(constref Fla:string; FlaVar:TRunFlaVar=nil):TRFVariant;
 var Error : TRunFlaError = (Code : Unknown);              //DONE -oRFla.Main -cRev.2026.09.30: Proc RunFlaExecVrt
     R : TValRec;             // prevent filling
 begin
-  AsVrt(Exec(Fla, Error, FlaVar, @R), VrtResult);
+  AsVrt(Exec(Fla, Error, FlaVar, @R), Result);
   FreeValue(@R);
 end;
 
-procedure RunFlaExecVrt(constref Fla:string; out VrtResult:TRFVariant; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil);
+function RunFlaExecVrt(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):TRFVariant;
 var R : TValRec;                                          //DONE -oRFla.Main -cRev.2026.09.30: Proc RunFlaExecVrt
 begin
-  AsVrt(Exec(Fla, Error, FlaVar, @R), VrtResult);
+  AsVrt(Exec(Fla, Error, FlaVar, @R), Result);
   FreeValue(@R);
 end;
 

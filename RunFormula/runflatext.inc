@@ -150,9 +150,9 @@ end;
 
 function FloatCapture(var P:PChar):TRFloat;               //DONE -oRFla.Text -cRev.2026.04.30: Func FloatCapture
 const
-{$if SRFloat = 4} mex = -38; mf = 1E-38; {$endif}
-{$if SRFloat = 8} mex = -308; mf = 1E-308; {$endif}
-{$if SRFloat = 10} mex = -4932; mf = 1E-4932; {$endif}
+{$if SFlo = 4} mex = -38; mf = 1E-38; {$endif}
+{$if SFlo = 8} mex = -308; mf = 1E-308; {$endif}
+{$if SFlo = 10} mex = -4932; mf = 1E-4932; {$endif}
 var part : boolean = false;
     frac : SizeInt = 0;
     scl : SizeInt = 0;
@@ -440,17 +440,17 @@ procedure ParseValue(P, Fin:PChar; PV:PValRec);           //DONE -oRFla.Text -cR
 type THF = record
        case byte of
          0 : (F : TRFloat);
-         1 : (H : array[1..SRFloat] of byte);
+         1 : (H : array[1..SFlo] of byte);
      end;
 const
 {$ifdef ENDIAN_LITTLE}
-  {$if SRFloat = 4}  HF : THF = (H : ($FE, $FF, $7F, $7F)); {$endif}
-  {$if SRFloat = 8}  HF : THF = (H : ($E7, $FF, $FF, $FF, $FF, $FF, $EF, $7F)); {$endif}
-  {$if SRFloat = 10} HF : THF = (H : ($00, $00, $00, $00, $00, $00, $00, $80, $FE, $7F)); {$endif}
+  {$if SFlo = 4}  HF : THF = (H : ($FE, $FF, $7F, $7F)); {$endif}
+  {$if SFlo = 8}  HF : THF = (H : ($E7, $FF, $FF, $FF, $FF, $FF, $EF, $7F)); {$endif}
+  {$if SFlo = 10} HF : THF = (H : ($00, $00, $00, $00, $00, $00, $00, $80, $FE, $7F)); {$endif}
 {$else}
-  {$if SRFloat = 4}  HF : THF = (H : ($7F, $7F, $FF, $FE)); {$endif}
-  {$if SRFloat = 8}  HF : THF = (H : ($7F, $EF, $FF, $FF, $FF, $FF, $FF, $E7)); {$endif}
-  {$if SRFloat = 10} HF : THF = (H : ($7F, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF)); {$endif}
+  {$if SFlo = 4}  HF : THF = (H : ($7F, $7F, $FF, $FE)); {$endif}
+  {$if SFlo = 8}  HF : THF = (H : ($7F, $EF, $FF, $FF, $FF, $FF, $FF, $E7)); {$endif}
+  {$if SFlo = 10} HF : THF = (H : ($7F, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF)); {$endif}
 {$endif}
 var sig : SizeInt = 0;
     mf : boolean = false;
