@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Built-in functions
-//  Rev. 4.12.2026
+//  Rev. 11.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -235,26 +235,22 @@ begin
   end;
 end;
 
-function SubPos(PS, Fin, PSub:PByte):SizeInt;              //DONE -oRFla.Func -cRev.2026.10.15: Func SubPos
-var p, pl, plook, subf : PByte;
-    L : SizeInt;
+function SubPos(PS, Fin, PSub, Subf:PByte):SizeInt;
+var p, pl, plook : PByte;                  //DONE -oRFla.Func -cRev.2026.12.10: Func SubPos
     b : byte;
-begin
+begin                           // Fin - max look address
   b:=PSub^;
-  L:=PSizeInt(PSub)[-1];
-  subf:=PSub+L;
-  dec(Fin, L);                   // Fin - max look address
   plook:=PS;
   while plook<=Fin do begin
     if b=plook^ then begin
       pl:=plook;
       p:=PSub;
-      while p<subf do begin
+      while p<Subf do begin
         if PWord(p)^<>PWord(pl)^ then break;
         inc(pl, 2);
         inc(p, 2);
       end;
-      if (p>=subf) or (((p+1)=subf) and (p^=pl^)) then Exit(plook-PS);
+      if (p>=Subf) or (((p+1)=Subf) and (p^=pl^)) then Exit(plook-PS);
     end;
     inc(plook);
   end;
@@ -780,8 +776,9 @@ begin
   PostArg(Context);
 end;
 
-function Fla_FIND(ArgCount:SizeInt; var Context:TContext):PValRec;     //DONE -oRFla.Func -cRev.2026.10.14: Func Fla_FIND
+function Fla_FIND(ArgCount:SizeInt; var Context:TContext):PValRec;     //DONE -oRFla.Func -cRev.2026.12.10: Func Fla_FIND
 var ofs : SizeInt = 0;
+    L : SizeInt;
     s, sb : string;
     ps, psub : PByte;
 begin
@@ -808,7 +805,8 @@ begin
     psub:=PByte(sb);
     PostArg(Context);
     if psub<>nil then begin
-      Int:=SubPos(ps+ofs, ps+PSizeInt(ps)[-1], psub);
+      L:=PSizeInt(psub)[-1];
+      Int:=SubPos(ps+ofs, ps+PSizeInt(ps)[-1]-L, psub, psub+L);
       if (ofs>0) and (Int<>-1) then inc(Int, ofs);
     end else Int:=ofs;
   end;
@@ -847,6 +845,51 @@ begin
       Int:=p[L];
       VType:=VChar;
     end;
+  end;
+end;
+
+function Fla_REPLACE(ArgCount:SizeInt; var Context:TContext):PValRec;   //DONE -oRFla.Func -cRev.2026.12.11: Func Fla_REPLACE
+var s, sb, stxt : string;
+    p, psub, ptxt, pdst, pstr, fin, subf : PByte;
+    ltxt : SizeInt = 0;
+    L, lsub, pos : SizeInt;
+begin
+  if ArgCount<>3 then RaiseError(ArgNumber);
+  sb:=AsStr(Arg(-2, Context));
+  psub:=PByte(sb);                            // point to template
+  if psub=nil then RaiseError(EmptyString);
+  lsub:=PSizeInt(psub)[-1];                   // template length
+  subf:=psub+lsub;
+  PostArg(Context);
+  s:=AsStr(Arg(-3, Context));
+  p:=PByte(s);                                // point to string
+  PostArg(Context);
+  Result:=NewLV(Context);
+  with Result^ do begin
+    Str:=@CEmptyStr.Zero;
+    VType:=VStr;
+    if p=nil then exit;
+    L:=PSizeInt(p)[-1];                       // string length
+    fin:=p+L-lsub;                            // last looked address
+    stxt:=AsStr(Arg(-1, Context));
+    ptxt:=PByte(stxt);
+    if ptxt<>nil then ltxt:=PSizeInt(ptxt)[-1];
+    if ltxt>lsub then L:=(L div lsub)*ltxt+(L mod lsub);
+    PostArg(Context);
+    pstr:=MakeStrPtr(L, p);
+    pdst:=pstr;
+    repeat
+      pos:=SubPos(p, fin, psub, subf);
+      if pos= -1 then break;
+      DataCopy(p, pdst, pos);
+      inc(pdst, pos);
+      DataCopy(ptxt, pdst, ltxt);
+      inc(pdst, ltxt);
+      inc(p, pos+lsub);
+    until false;
+    L:=fin-p+lsub;
+    DataCopy(p, pdst, L);
+    Str:=ShrinkStr(pstr, pdst-pstr+L);
   end;
 end;
 
@@ -1431,59 +1474,60 @@ end;
 
 procedure FuncRegister;                                                //DONE -oRFla.Func -cRev.2026.12.03: Proc FuncRegister
 begin
-  FuncReg('abort', @Fla_ABORT);           //
-  FuncReg('exit', @Fla_EXIT);             //
-  FuncReg('break', @Fla_BREAK);           //
-  FuncReg('continue', @Fla_CONTINUE);     //
-  FuncReg('if', @Fla_IF);                 //
+  FuncReg('abort', @Fla_ABORT);
+  FuncReg('exit', @Fla_EXIT);
+  FuncReg('break', @Fla_BREAK);
+  FuncReg('continue', @Fla_CONTINUE);
+  FuncReg('if', @Fla_IF);
   FuncReg('in', @Fla_IN);
-  FuncReg('case', @Fla_CASE);             //
-  FuncReg('repeat', @Fla_REPEAT);         //
-  FuncReg('for', @Fla_FOR);               //
-  FuncReg('type', @Fla_TYPE);             //
-  FuncReg('tick', @Fla_TICK);             //
-  FuncReg('re', @Fla_RE);                 //
-  FuncReg('im', @Fla_IM);                 //
-  FuncReg('cplex', @Fla_CPLEX);           //
-  FuncReg('arg', @Fla_ARG);               //
-  FuncReg('conj', @Fla_CONJ);             //
-  FuncReg('rect', @Fla_RECT);             //
-  FuncReg('left', @Fla_LEFT);             //
-  FuncReg('right', @Fla_RIGHT);           //
-  FuncReg('margin', @Fla_MARGIN);         //
-  FuncReg('range', @Fla_RANGE);           //
-  FuncReg('ball', @Fla_BALL);             //
+  FuncReg('case', @Fla_CASE);
+  FuncReg('repeat', @Fla_REPEAT);
+  FuncReg('for', @Fla_FOR);
+  FuncReg('type', @Fla_TYPE);
+  FuncReg('tick', @Fla_TICK);
+  FuncReg('re', @Fla_RE);
+  FuncReg('im', @Fla_IM);
+  FuncReg('cplex', @Fla_CPLEX);
+  FuncReg('arg', @Fla_ARG);
+  FuncReg('conj', @Fla_CONJ);
+  FuncReg('rect', @Fla_RECT);
+  FuncReg('left', @Fla_LEFT);
+  FuncReg('right', @Fla_RIGHT);
+  FuncReg('margin', @Fla_MARGIN);
+  FuncReg('range', @Fla_RANGE);
+  FuncReg('ball', @Fla_BALL);
   FuncReg('span', @Fla_SPAN);             // --> AddOn
-  FuncReg('frac', @Fla_FRAC);             //
-  FuncReg('trunc', @Fla_TRUNC);           //
-  FuncReg('floor', @Fla_FLOOR);           //
-  FuncReg('ceil', @Fla_CEIL);             //
-  FuncReg('round', @Fla_ROUND);           //
-  FuncReg('signif', @Fla_SIGNIF);         //
+  FuncReg('frac', @Fla_FRAC);
+  FuncReg('trunc', @Fla_TRUNC);
+  FuncReg('floor', @Fla_FLOOR);
+  FuncReg('ceil', @Fla_CEIL);
+  FuncReg('round', @Fla_ROUND);
+  FuncReg('signif', @Fla_SIGNIF);
   FuncReg('sign', @Fla_SIGN);
-  FuncReg('length', @Fla_LENGTH);         //
-  FuncReg('string', @Fla_STRING);         //
-  FuncReg('hexstr', @Fla_HEXSTR);         //
-  FuncReg('find', @Fla_FIND);             //
-  FuncReg('substr', @Fla_SUBSTR);         //
-  FuncReg('val', @Fla_VAL);               //
-  FuncReg('exp', @Fla_EXP);               //
-  FuncReg('ln', @Fla_LN);                 //
-  FuncReg('pow', @Fla_POW);               //
-  FuncReg('log', @Fla_LOG);               //
-  FuncReg('sin', @Fla_SIN);               //
-  FuncReg('cos', @Fla_COS);               //
-  FuncReg('tan', @Fla_TAN);               //
-  FuncReg('sqrt', @Fla_SQRT);             //
-  FuncReg('cbrt', @Fla_CBRT);             //
-  FuncReg('arctan', @Fla_ARCTAN);         //
-  FuncReg('abs', @Fla_ABS);               //
+  FuncReg('length', @Fla_LENGTH);
+  FuncReg('string', @Fla_STRING);
+  FuncReg('hexstr', @Fla_HEXSTR);
+  FuncReg('find', @Fla_FIND);
+  FuncReg('substr', @Fla_SUBSTR);
+  FuncReg('replace', @Fla_REPLACE);
+  FuncReg('val', @Fla_VAL);
+  FuncReg('exp', @Fla_EXP);
+  FuncReg('ln', @Fla_LN);
+  FuncReg('pow', @Fla_POW);
+  FuncReg('log', @Fla_LOG);
+  FuncReg('sin', @Fla_SIN);
+  FuncReg('cos', @Fla_COS);
+  FuncReg('tan', @Fla_TAN);
+  FuncReg('sqrt', @Fla_SQRT);
+  FuncReg('cbrt', @Fla_CBRT);
+  FuncReg('arctan', @Fla_ARCTAN);
+  FuncReg('abs', @Fla_ABS);
   FuncReg('hypot', @Fla_HYPOT);           // --> AddOn
-  FuncReg('char', @Fla_CHAR);             //
+  FuncReg('char', @Fla_CHAR);
   FuncReg('compare', @Fla_COMPARE);
-  FuncReg('match', @Fla_MATCH);           //
-  FuncReg('qty', @Fla_QTY);               //
-  FuncReg('conv', @Fla_CONV);             //
+  FuncReg('match', @Fla_MATCH);
+  FuncReg('qty', @Fla_QTY);
+  FuncReg('conv', @Fla_CONV);
   FuncReg('unitstr', @Fla_UNITSTR);
 end;
 

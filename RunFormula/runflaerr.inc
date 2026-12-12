@@ -68,10 +68,6 @@ type
   TRunFlaError = record
     Code : TRunFlaErrCode;
     Position : integer;
-    Last : record
-      VType : integer;
-      Dim : SizeInt;
-      Val, Img : TRFloat;
-    end;
+    Last : TRFVariant;
   end;
 

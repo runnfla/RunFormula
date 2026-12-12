@@ -98,7 +98,7 @@ begin
 end;
 
 function IntCapture(P, Fin:PChar; out Done:boolean):SizeInt;       //DONE -oRFla.Text -cRev.2026.04.29: Func IntCapture
-var Base : (DecI, HexI, BinI) = HexI;
+var Base : (DecI, HexI, BinI, OctI) = HexI;
     c : char;
 begin
   Result:=0;
@@ -109,14 +109,15 @@ begin
       'B', 'b' : begin Base:=BinI; dec(Fin); end;
       'E', 'e' : exit;
       'H', 'h' : dec(Fin);
-      else raise EError.Create(InvalidChar, Fin-1);
+      'Q', 'q' : begin Base:=OctI; dec(Fin); end;
+      else RaiseError(InvalidChar, Fin-1);
     end else inc(P, 2);
   while P<Fin do begin
     c:=P^;
     case c of
            '.' : begin
                    if Base=DecI then exit;
-                   raise EError.Create(InvalidChar, P);
+                   RaiseError(InvalidChar, P);
                  end;
       '0'..'9' : dec(c, $30);
       'A'..'F' : dec(c, $37);
@@ -125,13 +126,13 @@ begin
                    continue;
                  end;
       'a'..'f' : dec(c, $57);
-      else raise EError.Create(InvalidChar, P);
+      else RaiseError(InvalidChar, P);
     end;
     case Base of
       DecI : begin
                if c>#9 then begin
                  if c=#$E then exit;
-                 raise EError.Create(InvalidChar, P);
+                 RaiseError(InvalidChar, P);
                end;
                if Result>(high(SizeInt) div 10) then exit;
                Result:=Result*10+byte(c);
@@ -139,8 +140,12 @@ begin
              end;
       HexI : Result:=(Result shl 4) or byte(c);
       BinI : begin
-               if c>#1 then raise EError.Create(InvalidChar, P);
+               if c>#1 then RaiseError(InvalidChar, P);
                Result:=(Result shl 1) or byte(c);
+             end;
+      OctI : begin
+               if c>#7 then RaiseError(InvalidChar, P);
+               Result:=(Result shl 3) or byte(c);
              end;
     end;
     inc(P);
@@ -339,6 +344,7 @@ begin
   end;
   if fu then begin
     buf:=GetMem((ulcnt+1)*SI);
+    if buf=nil then RaiseError(Malloc);
     for i:=0 to ulcnt do buf[i]:=0;
     for i:=0 to ulcnt do with PUnitDesc(UnitList.List[i])^ do begin
       if (Flag and (USG or UOF))<>0 then continue;

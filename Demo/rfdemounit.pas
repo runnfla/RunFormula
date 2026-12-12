@@ -227,37 +227,46 @@ begin
 end;
 
 procedure TDemoForm.LoopButtonClick(Sender: TObject);
-var Error : TRunFlaError;
-    S, src, cod : string;
+var err : TRunFlaError;
+    v : TRFVariant;
+    s, src : string;
     i : SizeInt;
-    bc : boolean;
+    tick : QWord;
+    vr : boolean;
 begin
-  RunFlaFuncReg('appendresult', @AppendResult);
-  src:=FlaSynEdit.Text;
-  S:=RunFlaExecStr(RunFlaParse(src, Error), Error);
-  with Error do if Code<>OK then begin
-    ResultMemo.Text:='ERROR at Position '+IntToStr(Position)+': '+RunFlaErrorMsg[Code].ErrMsg;
-    FlaSynEdit.SelStart:=Position+1;
-    FlaSynEdit.SelEnd:=Position+2;
-    exit;
-  end;
+  ResultMemo.Clear;
   try
-    i:=StrToInt(InputBox('', 'Loop count:', ''));
+    i:=StrToInt(InputBox('Loop count:', '', ''));
   except
     exit;
   end;
-  cod:=RunFlaParse(src);
-  bc:=ByteCodeCheckBox.Checked;
-  for i:=0 to i do if bc then begin
-    S:=RunFlaExecStr(cod);
-    SetLength(S, 0);
+  src:=FlaSynEdit.Text;
+  vr:=VrtCheckBox.Checked;
+  if ByteCodeCheckBox.Checked then begin
+    src:=RunFlaParse(src, err);
+    tick:=GetTickCount64;
+    if err.Code=OK then for i:=1 to i do begin
+      if vr then v:=RunFlaExecVrt(src, err) else s:=RunFlaExecStr(src, err);
+      if err.Code<>OK then break;
+    end;
   end else begin
-    S:=RunFlaExecStr(RunFlaParse(src));
-    SetLength(S, 0);
+    tick:=GetTickCount64;
+    for i:=1 to i do begin
+      s:=RunFlaParse(src, err);
+      if vr then v:=RunFlaExecVrt(s, err) else s:=RunFlaExecStr(s, err);
+      if err.Code<>OK then break;
+    end;
   end;
-  ShowMessage('Done.');
-  ResultMemo.Clear;
-  ResultMemo.Append(S);
+  with err do if Code<>OK then begin
+    ResultMemo.Text:='ERROR at Position '+IntToStr(Position)+': '+RunFlaErrorMsg[Code].ErrMsg;
+    FlaSynEdit.SelStart:=Position+1;
+    FlaSynEdit.SelEnd:=Position+2;
+  end else begin
+    src:='Done at '+FloatToStr((GetTickCount64-tick)/1000)+' sec';;
+    ShowMessage(src);
+    ResultMemo.Append(src);
+    if not vr then ResultMemo.Append(s);
+  end;
 end;
 
 procedure TDemoForm.FormShow(Sender: TObject);

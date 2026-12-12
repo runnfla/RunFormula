@@ -40,6 +40,13 @@ type
     Str    : string;
     class operator Copy(constref aSrc:TRFVariant; var aDst:TRFVariant);
     class operator Initialize(var aRec:TRFVariant);
+    class operator := (aValue:SizeInt):TRFVariant; inline;
+    class operator := (const aValue:TRFloat):TRFVariant; inline;
+    class operator := (constref aValue:string):TRFVariant; inline;
+    class operator := (aValue:char):TRFVariant; inline;
+    class function Cplex(const aReal, aImage:TRFloat):TRFVariant; static; inline;
+    class function Range(const aLeft, aRight:TRFloat):TRFVariant; static; inline;
+    class function Range(aLeft, aRight:SizeInt):TRFVariant; static; inline;
     case byte of
       0 : (Int : SizeInt);
       1 : (Float, Image : TRFloat);
@@ -124,6 +131,65 @@ begin
 {$if (SFlo > (SI * 2)) or (SFlo = 10)}
     Image:=0;
 {$endif}
+  end;
+end;
+
+class operator TRFVariant.:= (aValue:SizeInt):TRFVariant;       //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Assign Int
+begin
+  with Result do begin
+    Int:=aValue;
+    VrType:=VrInt;
+  end;
+end;
+
+class operator TRFVariant.:= (const aValue:TRFloat):TRFVariant; //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Assign Float
+begin
+  with Result do begin
+    Float:=aValue;
+    VrType:=VrFloat;
+  end;
+end;
+
+class operator TRFVariant.:= (constref aValue:string):TRFVariant;
+begin                                             //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Assign String
+  with Result do begin
+    Str:=aValue;
+    VrType:=VrString;
+  end;
+end;
+
+class operator TRFVariant.:= (aValue:char):TRFVariant;          //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Assign Char
+begin
+  with Result do begin
+    Str:=aValue;
+    VrType:=VrString;
+  end;
+end;
+
+class function TRFVariant.Cplex(const aReal, aImage:TRFloat):TRFVariant;
+begin                                                           //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Cplex
+  with Result do begin
+    Float:=aReal;
+    Image:=aImage;
+    VrType:=VrCplex;
+  end;
+end;
+
+class function TRFVariant.Range(const aLeft, aRight:TRFloat):TRFVariant;
+begin                                                           //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Range Float
+  with Result do begin
+    LBound:=aLeft;
+    RBound:=aRight;
+    VrType:=VrRange;
+  end;
+end;
+
+class function TRFVariant.Range(aLeft, aRight:SizeInt):TRFVariant;
+begin                                                           //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Range Int
+  with Result do begin
+    LIntBnd:=aLeft;
+    RIntBnd:=aRight;
+    VrType:=VrIntRng;
   end;
 end;
 
@@ -320,16 +386,10 @@ var Context : TContext;
       with Error do if Code=OK then begin
         Code:=Err;
         Position:=PToken(P)^.Source;
-        with Context.TermResult^ do begin
-          Last.VType:=integer(VType);
-          if TVType(Last.VType) in VIGapTypes then begin
-            Last.Val:=Int;
-            Last.Img:=IBnd;
-          end else begin
-            Last.Val:=Flo;
-            Last.Img:=Img;
-          end;
-          Last.Dim:=VPhy;
+        try
+          AsVrt(Context.TermResult, Last);
+        except
+          Last.VrType:=VrNone;
         end;
       end;
     end;

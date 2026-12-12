@@ -37,12 +37,6 @@ begin
   end;
 end;
 
-function BufZ(Lng:SizeInt):PByte; inline;                  //DONE -oRFla.Lib -cRev.2026.12.04: Inline BufZ
-begin
-  Result:=GetMem(Lng+1);
-  Result[Lng]:=0;
-end;
-
 // ===== Exceptions =====
 
 constructor EError.Create(Code:TRunFlaErrCode);
@@ -100,6 +94,13 @@ end;
 
 // ===== Strings =====
 
+function BufZ(Lng:SizeInt):PByte; inline;                  //DONE -oRFla.Lib -cRev.2026.12.04: Inline BufZ
+begin
+  Result:=GetMem(Lng+1);
+  if Result=nil then RaiseError(Malloc);
+  Result[Lng]:=0;
+end;
+
 function Str2Ptr(constref S:string):PByte; inline;         //DONE -oRFla.Lib -cRev.2026.12.04: Inline Str2Ptr
 begin
   Result:=PByte(S);
@@ -146,6 +147,24 @@ begin
     PByte(Result):=MakeStrPtr(L, PByte(PS));
     DataCopy(PS, PByte(Result), L);
   end else Result:=string(PS);
+end;
+
+function ShrinkStr(P:PByte; Lng:SizeInt):PByte;            //DONE -oRFla.Lib -cRev.2026.12.11: Func ShrinkStr
+begin
+  if Lng<>0 then begin
+    dec(P, SAnsiRec);
+    Result:=ReAllocMem(P, Lng+(SAnsiRec+1));
+    if Result=nil then begin
+      if P<>nil then FreeMem(P);
+      RaiseError(Malloc);
+    end;
+    inc(Result, SAnsiRec);
+    PSizeInt(Result)[-1]:=Lng;
+    (Result+Lng)^:=0;
+  end else begin
+    FreeMem(P-SAnsiRec);
+    Result:=@CEmptyStr.Zero;
+  end;
 end;
 
 // ===== Math =====
@@ -510,7 +529,6 @@ begin
     case TVType(V.VrType) of
       VInt   : V.Int:=Int;
       VChar  : begin
-                 V.Int:=Int;
                  V.Str:=EmptyStr;
                  PByte(V.Str):=MakeStrPtr(1);
                  PByte(V.Str)^:=byte(Int);
@@ -670,7 +688,7 @@ begin
   with MemList do begin
     L:=Size*Grow;
     Result:=GetMem(L+SPtr);
-    if Result=nil then raise EError.Create(Malloc);
+    if Result=nil then RaiseError(Malloc);
     Legs:=Result;
     Tail^:=Result;
     Tail:=Result+L;
@@ -679,7 +697,7 @@ begin
     lst:=GetMem(L*SPtr);
     if lst=nil then begin
       FreeMem(Result);
-      raise EError.Create(Malloc);
+      RaiseError(Malloc);
     end;
     p:=lst+Index;
     if ListLng>0 then begin

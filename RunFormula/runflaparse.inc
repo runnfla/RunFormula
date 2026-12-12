@@ -21,12 +21,6 @@
 procedure FillError(Err:TRunFlaErrCode; P:pointer=nil);   //DONE -oRFla.Parse -cRev.2026.05.01: Proc FillError
 begin
   if (Err<>OK) and (RunFlaErrCode=OK) then RunFlaErrCode:=Err;
-  with Error.Last do begin
-    VType:=0;
-    Dim:=0;
-    Val:=0;
-    Img:=0;
-  end;
   with Error do begin
     Position:=0;
     Code:=Err;
