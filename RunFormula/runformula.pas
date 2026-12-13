@@ -43,7 +43,6 @@ type
     class operator := (aValue:SizeInt):TRFVariant; inline;
     class operator := (const aValue:TRFloat):TRFVariant; inline;
     class operator := (constref aValue:string):TRFVariant; inline;
-    class operator := (aValue:char):TRFVariant; inline;
     class function Cplex(const aReal, aImage:TRFloat):TRFVariant; static; inline;
     class function Range(const aLeft, aRight:TRFloat):TRFVariant; static; inline;
     class function Range(aLeft, aRight:SizeInt):TRFVariant; static; inline;
@@ -152,14 +151,6 @@ end;
 
 class operator TRFVariant.:= (constref aValue:string):TRFVariant;
 begin                                             //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Assign String
-  with Result do begin
-    Str:=aValue;
-    VrType:=VrString;
-  end;
-end;
-
-class operator TRFVariant.:= (aValue:char):TRFVariant;          //DONE -oRFla.Main -cRev.2026.12.12: ClassOp TRFVariant.Assign Char
-begin
   with Result do begin
     Str:=aValue;
     VrType:=VrString;
@@ -386,10 +377,16 @@ var Context : TContext;
       with Error do if Code=OK then begin
         Code:=Err;
         Position:=PToken(P)^.Source;
-        try
-          AsVrt(Context.TermResult, Last);
-        except
-          Last.VrType:=VrNone;
+        with Context.TermResult^ do begin
+          Last.VType:=integer(VType);
+          if TVType(Last.VType) in VIGapTypes then begin
+            Last.Val:=Int;
+            Last.Img:=IBnd;
+          end else begin
+            Last.Val:=Flo;
+            Last.Img:=Img;
+          end;
+          Last.Dim:=VPhy;
         end;
       end;
     end;
