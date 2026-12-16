@@ -18,9 +18,9 @@
 //******************************************************
 
 // TODO -oRFla.Main -cRev.2026.11.16: make Global()
-// TODO -oRFla.Main -cRev.2026.11.16: move runflamsg.inc to opt file
 // TODO -oRFla.Main -cRev.2026.11.16: make RO flag in TRunFlaVar
 // TODO -oRFla.Main -cRev.2026.11.16: review $IMPLICITEXCEPTIONS OFF
+// TODO -oRFla.Main -cRev.2026.12.16: review error handling while empty script
 
 unit RunFormula;
 
@@ -56,11 +56,10 @@ type
 {$endif}
   end;
 
-  TRunFlaVar = function(constref Name:string; var Save:boolean):TRFVariant;
-  TRunFlaFunc = function(ArgCount:SizeInt; Context:pointer):TRFVariant;
+  TRunFlaVar = function(constref Name : string; var Save : boolean):TRFVariant;
+  TRunFlaFunc = function(ArgCount : SizeInt; Context : pointer):TRFVariant;
 
 {$include runflaerr.inc}
-{$include runflamsg.inc}
 
 function RunFlaParse(constref Fla:string):string;
 function RunFlaParse(constref Fla:string; out Error:TRunFlaError):string;
@@ -96,7 +95,6 @@ uses SysUtils
 {$undef runfla_optuses} ;
 
 {$include runfladef.inc}
-{$include runflalib.inc}
 
 class operator TRFVariant.Copy(constref aSrc:TRFVariant; var aDst:TRFVariant);
 begin                                                    //DONE -oRFla.Main -cRev.2026.12.08: ClassOp TRFVariant.Copy
@@ -183,6 +181,8 @@ begin                                                           //DONE -oRFla.Ma
     VrType:=VrIntRng;
   end;
 end;
+
+{$include runflalib.inc}
 
 function Term(Pnt:PByte; var Context:TContext):PValRec;         //DONE -oRFla.Main -cRev.2026.04.28: Func Term
 var lst : PMemList;
@@ -374,7 +374,7 @@ var Context : TContext;
     if Err<>OK then begin
       if RunFlaErrCode=OK then RunFlaErrCode:=Err;
       if P=nil then P:=Context.ProcToken;
-      with Error do if Code=OK then begin
+      with Error do begin
         Code:=Err;
         Position:=PToken(P)^.Source;
         with Context.TermResult^ do begin

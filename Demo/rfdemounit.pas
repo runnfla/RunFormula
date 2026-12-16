@@ -121,7 +121,7 @@ var v : TValRec;
     s : string;
 begin
   Save:=false;
-  s:=InputBox('Get value for variable: '+Name, '', '');
+  s:=InputBox('', 'Get value for variable: '+Name+#$D#$A+ 'Use a leading apostrophe to pass a string', '');
   if length(s)=0 then begin
     Result.VrType:=VrNone;
     exit;

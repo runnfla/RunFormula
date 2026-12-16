@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Changelog
-//  Rev. 28.09.2026
+//  Rev. 14.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -68,34 +68,32 @@ IncompType_NG
 - Critical: Fixed incorrect variable name table indexing
 
 ===== Develop branch changes =====
-- None теперь самостоятельный
-- % in universal numeric format
-- подчеркивание в числах
-- Fix - выбор приставки для комплексных и интервалов
-- новые функции - tick(), for(), cbrt(), in(), hypot(), span() signif() case() replace()
-- ощибки FloatDisallow CplexDisallow RangeDisallow EmptyString LoopTimeOut
-- удалены InvalidType IncompType_FI IncompType_CI IncompType_GI IncompType_CF IncompType_CG
-- точка как разделитель в размерностях
-- find(X, "") возвращает 0 (offset), not -1
-- new binary ops - in +~ -~ *~ /~ *.
-- fix  integer-bounded interval exponentiation
-- const убран из TRunFlaFunc
-- fix приставка для отрицательных значений
-- реализовано получение результат в виде комплексного числа и интервала (detailed in help)
-- реализована передача с скрипт комплексных чисел и интервалов (detailed in help)
-- result() renamed to abort()
-- собственный вариантный тип результата
-VariantError --> InvalidVariant
-- fix "_" lowcasing in variable name
-- unitstr() теперь требует 2 параметра - приставка
-- All Types number changed
-- режим округления комплексных в round()
-- ParamNumber error code renamed to ArgNumber
-- RunFlaParamAsStr function renamed to RunFlaArgAsStr
-- LoopTimeout in Releat()
-- % больше не оператор
-- fix утечка памяти в управлении строками
-- формат Last инфорамации в Error
-- опциональные модули
-- восьмеричные целые
+- Changed: Variant replaced with custom variant record for transferring values
+- Changed: None represents a distinct value type
+- Added: New built-in function - tick(), for(), cbrt(), in(), hypot(), span()
+signif() case() replace()
+- Added: New binary operators - in +~ -~ *~ /~ *.
+- Fixed: Underscores handling in variable names
+- Fixed: Dimension prefix resolution for complex number, interval and negative values
+- Added: New error codes - FloatDisallow CplexDisallow RangeDisallow EmptyString
+LoopTimeOut
+- Removed: Error codes - InvalidType IncompType_FI IncompType_CI IncompType_GI
+IncompType_CF IncompType_CG
+- Added: Relative range offset in universal number format
+- Fixed: Integer-bounded interval exponentiation
+- Changed: Built-in function result() renamed to abort()
+- Changed: Value type codes
+- Added: Timeout for functions performing cyclic calculations
+- Removed: % operator as alias for mod
+- Fixed: Memory leak while string handling
+- Added: Underscores as visual digit separators
+- Added: Dots as unit separators
+- Changed: Round mode for complex numbers in round() buil-in function
+- Added: Octal format for integers
+- Changed: VariantError, ParamNumber erorr codes are renamed to InvalidVariant,
+ArgNumber
+- Changed: RunFlaParamAsStr interface function is renamed to RunFlaArgAsStr
+- Changed: Information about last operation result in TRunFlaError record
+- Changed: Built-in function find() returns offset if empty template
+- Changed: Built-in function unitstr() requres prefix mode argument
 

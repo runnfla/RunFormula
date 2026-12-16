@@ -349,8 +349,8 @@ begin
       inc(P, PToken(P)^.Size);
     end;
   end;
-  Context.TermResult:=L;
   Result:=L;
+  Context.TermResult:=Result;
 end;
 
 function VarListFind(Lst:PMemList; ID:SizeInt):SizeInt;        //DONE -oRFla.Term -cRev.2026.04.19: Func VarListFind
@@ -386,7 +386,6 @@ begin
     Value.VType:=VNone;
     Value.VAlloc:=VP;
     Value.VPhy:=0;
-   // Value.Str:=nil;
     Result:=@Value;
   end;
 end;
