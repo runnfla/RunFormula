@@ -122,25 +122,21 @@ var v : TValRec;
 begin
   Save:=false;
   s:=InputBox('', 'Get value for variable: '+Name+#$D#$A+ 'Use a leading apostrophe to pass a string', '');
-  if length(s)=0 then begin
-    Result.VrType:=VrNone;
-    exit;
-  end;
+  if length(s)=0 then exit;
   if s[1]=#$27 then begin
-    Result.Str:=RightStr(s, length(s)-1);
-    Result.VrType:=VrString;
+    Result:=RightStr(s, length(s)-1);
     exit;
   end;
   ParseValue(PChar(s), PChar(s)+length(s), @v);
   with v do begin
     TVType(Result.VrType):=VType;
     case VType of
-      VInt   : Result.Int:=Int;
-      VChar  : begin Result.Str:=char(Int); Result.VrType:=VrString; end;
-      VFloat : Result.Float:=Flo;
-      VCplex : begin Result.Float:=Flo; Result.Image:=Img; end;
-      VGap   : begin Result.LBound:=Flo; Result.RBound:=Img; end;
-      VIGap  : begin Result.LIntBnd:=Int; Result.RIntBnd:=IBnd; end
+      VInt   : Result:=Int;
+      VChar  : Result:=char(Int);
+      VFloat : Result:=Flo;
+      VCplex : Result:=TRFVariant.Cplex(Flo, Img);
+      VGap   : Result:=TRFVariant.Range(Flo, Img);
+      VIGap  : Result:=TRFVariant.Range(Int, IBnd);
     end;
     Result.Dim:=VPhy;
   end;
@@ -289,11 +285,11 @@ begin
     with RunFlaExecVrt(RunFlaParse(FlaSynEdit.Text, FlaError), FlaError, @MyRunFlaVar) do begin
       case VrType of
         VrNone   : s:='None';
-        VrInt    : s:='Int: '+IntToStr(Int);
+        VrInt    : s:='Integer: '+IntToStr(Int);
         VrFloat  : s:='Float: '+FloatToStr(Float);
-        VrCplex  : s:='Cplex: ('+FloatToStr(Float)+', '+FloatToStr(Image)+')';
+        VrCplex  : s:='Complex: ('+FloatToStr(Float)+', '+FloatToStr(Image)+')';
         VrRange  : s:='Range: ['+FloatToStr(LBound)+':'+FloatToStr(RBound)+']';
-        VrIntRng : s:='Int range: ['+IntToStr(LIntBnd)+':'+IntToStr(RIntBnd)+']';
+        VrIntRng : s:='Integer range: ['+IntToStr(LIntBnd)+':'+IntToStr(RIntBnd)+']';
         VrString : if PByte(Str)<>nil then s:='String: "'+Str+'"' else s:='Empty string'
       end;
       if Dim<>0 then s:=s+', Dim: '+IntToHex(Dim);

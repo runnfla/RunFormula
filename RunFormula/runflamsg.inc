@@ -27,7 +27,7 @@ const
       (ErrCode : Malloc; ErrMsg : 'Memory Allocation Error'),
       (ErrCode : StackOver; ErrMsg : 'Stack overflow'),
       (ErrCode : Overflow; ErrMsg : 'Float Overflow Error'),
-      (ErrCode : FuncExists; ErrMsg : 'Function already exists'),
+      (ErrCode : FuncExist; ErrMsg : 'Function already exists'),
       (ErrCode : InvalidChar; ErrMsg : 'Invalid character'),
       (ErrCode : InvalidFormat; ErrMsg : 'Invalid format'),
       (ErrCode : UnexpectedEnd; ErrMsg : 'Unexpected End'),

@@ -7,14 +7,13 @@ object DemoForm: TDemoForm
   ClientHeight = 764
   ClientWidth = 1232
   DesignTimePPI = 120
-  LCLVersion = '4.2.0.0'
   OnShow = FormShow
   object Label1: TLabel
     Left = 16
     Height = 20
     Top = 8
-    Width = 57
-    Caption = 'Formula:'
+    Width = 41
+    Caption = 'Script:'
   end
   object ParseButton: TButton
     Left = 1104

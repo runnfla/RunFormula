@@ -603,7 +603,7 @@ begin
     end else begin
       fr:=FuncList.List[i];
       DecStrRef(fr^.ID);
-      Result:=FuncExists;
+      Result:=FuncExist;
     end;
     with fr^ do begin
       ID:=p;

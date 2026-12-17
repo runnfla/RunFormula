@@ -499,7 +499,7 @@ begin
             '(' : begin
                     I:=MemListFind(SubrList, P, tf);
                     if PreTag=TagSubr then begin
-                      if I>=0 then raise EError.Create(FuncExists);
+                      if I>=0 then raise EError.Create(FuncExist);
                       with PFlaRec(MemListInsert(SubrList, not I))^ do begin
                         ID:=PByte(P);
                         Lng:=tf-P;

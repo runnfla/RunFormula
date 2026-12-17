@@ -24,7 +24,7 @@ type
     Malloc,            // Memory Allocation Error
     StackOver,         // Stack overflow
     Overflow,          // Float Overflow Error
-    FuncExists,        // Function already exists
+    FuncExist,         // Function already exists
     InvalidChar,       // Invalid character
     InvalidFormat,     // Invalid string format
     UnexpectedEnd,     // Unexpected End
