@@ -55,11 +55,15 @@
 ```
 либо укажите путь к каталогу `RunFormula` в соответствующем параметре компилятора.
 
-Самый простой способ использования RunFormula — вызвать функцию RunFlaParse и передать ее результат в функции RunFlaExecStr или RunFlaExecVrt. Например:
+Самый простой способ использования RunFormula — вызвать функцию `RunFlaParse` и передать ее результат в функции RunFlaExecStr или RunFlaExecVrt. Например:
 ```
   ShowMessage( RunFlaExecStr( RunFlaParse('9 * 3'))); // отображает 27
 ```
-Функция RunFlaParse компилирует исходную формулу в байт-код для выполнения функциями RunFlaExecStr или RunFlaExecVrt. Результатом функции RunFlaExecStr является строка, а RunFlaExecVrt — значение типа Variant.\
+
+Функция `RunFlaParse` компилирует исходный текст скрипта, передаваемый через параметр Fla, в байт-код. Функции `RunFlaExecStr/RunFlaExecVrt` исполняют переданный через параметр Fla байт-код скрипта.
+
+Результатом функции `RunFlaExecStr` является текстовая строка, а `RunFlaExecVrt` — вариантная запись.
+
 См. соответствующие разделы справки для получения дополнительной информации.
 
 ### 2. Синтаксис скриптового языка RunFormula
@@ -792,9 +796,9 @@ ShowMessage(RunFlaExecStr(RunFlaParse('A & A'), Error, @MyRunFlaVar));
 
 ### 11. Обработка ошибок
 
-#### 11.a. Запись типа TRunFlaError
+#### 11.a. Использование записи TRunFlaError
 
-Для получения информации об ошибке выполнения функций `RunFlaParse` и `RunFlaExecStr/RunFlaExecVrt` служит запись типа `TRunFlaError`, передаваемая в качестве параметра Error в эти функции.
+Для получения информации об ошибке выполнения функций `RunFlaParse` и `RunFlaExecStr/RunFlaExecVrt` используется запись типа `TRunFlaError`, передаваемая через параметр Error в эти функции.
 
 Запись `TRunFlaError` имеет следующие поля:
 <pre>
@@ -804,11 +808,11 @@ ShowMessage(RunFlaExecStr(RunFlaParse('A & A'), Error, @MyRunFlaVar));
 </pre>
 Тип записи `TRunFlaError` и перечень кодов ошибок `TRunFlaErrCode` определены в файле `runflaerr.inc`.
 
-При возникновении ошибки в поля Code и Position записываются соответствующие значения. Если при выполнении функции `RunFlaParse` ошибка не возникла, то в поле Code записывается код OK (0).
+При возникновении ошибки в поля Code и Position записываются соответствующие значения. Если функция `RunFlaParse` выполнена без ошибок, то в поле Code записывается код OK (0). Если функции `RunFlaExecStr/RunFlaExecVrt` выполнены без ошибок, то поля Code и Position не изменяются.
 
 #### 11.b. Глобальная переменная RunFlaErrCode
 
-Код ошибки выполнения функций `RunFlaParse`, `RunFlaExecStr`, `RunFlaExecVrt` и `RunFlaFuncReg` записывается также в глобальную переменную `RunFlaErrCode`. Код ошибки записывается в переменную `RunFlaErrCode` если ее значение равно коду OK (0).
+Код ошибки функций `RunFlaParse`, `RunFlaExecStr/RunFlaExecVrt` и `RunFlaFuncReg` записывается также в глобальную переменную `RunFlaErrCode`. Код ошибки записывается в переменную `RunFlaErrCode` если ее значение равно коду OK (0).
 
 #### 11.c. Результаты функций RunFlaParse и RunFlaExecStr/RunFlaExecVrt при ошибке
 
@@ -816,28 +820,28 @@ ShowMessage(RunFlaExecStr(RunFlaParse('A & A'), Error, @MyRunFlaVar));
 
 При передаче пустой строки в качестве скрипта (параметр Fla) в функции `RunFlaParse` и `RunFlaExecStr/RunFlaExecVrt` их результатом также будет пустая строка или None, но ошибка в этом случае не возникает.
 
-**Замечание:** Передача непустого, корректного, но не содержавшего выражений, скрипта (например, содержащего только комментарий) в функцию `RunFlaParse` эквивалентно передаче пустой строки.
+**Замечание:** Передача непустого, корректного, но не содержащего выражений, скрипта (например, содержащего только комментарий) в функцию `RunFlaParse` эквивалентно передаче пустой строки.
 
 #### 11.d. Формирование ошибки пользователем
 
-В функциях запроса значения переменной типа `TRunFlaVar` и дополнительных функциях, определенных пользователем типа `TRunFlaFunc`, есть возможность прервать вычисление и сформировать ошибку с кодом из перечня `TRunFlaErrCode`. Для этого служит процедура `RunFlaRaise`. Например:
+В функциях инициализации переменных `TRunFlaVar` и регистрируемых пользовательских функциях `TRunFlaFunc` имеется возможность прервать вычисление и сформировать ошибку с кодом из перечня `TRunFlaErrCode`. Для этого используется процедура `RunFlaRaise`. Например:
 ```
-function MySumFunc(ArgCount:SizeInt; Context:pointer):TRFVariant;
+function MyCatFunc(ArgCount : SizeInt; Context : pointer):TRFVariant;
 begin
-  if ArgCount<>2 then RunFlaRaise(ArgNumber);   // проверка числа параметров
+  if ArgCount<>2 then RunFlaRaise(ArgNumber);   // контроль количества аргументов
   Result:=RunFlaArgAsStr(-2, Context) + RunFlaArgAsStr(-1, Context);
 end;
 ```
 
 #### 11.e. Текстовое сообщение об ошибке
 
-Для преобразования кода ошибки в текстовое сообщение служит перечень `RunFlaErrorMsg`, определенный в файле `runflamsg.inc`. Например:
+Для преобразования кода ошибки в текстовое сообщение может использоваться перечень `RunFlaErrorMsg`, определенный в файле `runflamsg.inc`. Например:
 ```
 procedure TForm1.ExecButtonClick(Sender: TObject);
 var Error : TRunFlaError;
 begin
   ShowMessage(RunFlaExecStr(RunFlaParse('9 * 3x', Error), Error));
-  ShowMessage(RunFlaErrorMsg[Error.Code].ErrMsg + ' at: ' + IntToStr(Error.Position);
+  ShowMessage(RunFlaErrorMsg[Error.Code].ErrMsg + ' at position: ' + IntToStr(Error.Position);
 end;
 ```
 Подключение файла `runflamsg.inc` реализовано в файле `runflaopt.inc` и может быть изменено пользователем. В самом модуле RunFormula перечень текстовых сообщений `RunFlaErrorMsg` не используется.

@@ -22,9 +22,9 @@ procedure FillError(Err:TRunFlaErrCode; P:pointer=nil);   //DONE -oRFla.Parse -c
 begin
   if (Err<>OK) and (RunFlaErrCode=OK) then RunFlaErrCode:=Err;
   with Error do begin
-    Last.VType:=0;
-    Last.Dim:=0;
-    Position:=0;
+//    Last.VType:=0;
+//    Last.Dim:=0;
+//    Position:=0;
     Code:=Err;
     if Code=OK then exit;
     Position:=FlaPos;

@@ -633,16 +633,16 @@ object DemoForm: TDemoForm
     OnClick = TestsButtonClick
   end
   object VrtCheckBox: TCheckBox
-    Left = 1080
+    Left = 1088
     Height = 24
     Top = 264
-    Width = 140
+    Width = 112
     Anchors = [akTop, akRight]
-    Caption = 'Use Variant Result'
+    Caption = 'Variant Result'
     TabOrder = 6
   end
   object SaveCheckBox: TCheckBox
-    Left = 1080
+    Left = 1088
     Height = 24
     Top = 304
     Width = 111
@@ -651,7 +651,7 @@ object DemoForm: TDemoForm
     TabOrder = 7
   end
   object ByteCodeCheckBox: TCheckBox
-    Left = 1080
+    Left = 1088
     Height = 24
     Top = 344
     Width = 121
