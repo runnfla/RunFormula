@@ -87,10 +87,9 @@ implementation
 {$pointermath on}               // allow use of pointer math
 {$inline on}
 
-{$define runfla_optuses}
-
 uses SysUtils
 
+{$define runfla_optuses}
 {$include runflaopt.inc}
 {$undef runfla_optuses} ;
 

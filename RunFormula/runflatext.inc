@@ -538,7 +538,7 @@ begin
                 end;
       2       : begin                         // "
                   Int:=byte(I);
-                  VType:=VChar;
+                  VType:=VChar;                 // не все форматы для ASCII !!
                 end;
       $171,                                   // 0+0 "+0
       $271,

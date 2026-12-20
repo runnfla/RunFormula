@@ -92,8 +92,9 @@ IncompType_CF IncompType_CG
 - Added: Octal format for integers
 - Changed: VariantError, ParamNumber erorr codes are renamed to InvalidVariant,
 ArgNumber
-- Changed: RunFlaParamAsStr interface function is renamed to RunFlaArgAsStr
+- Changed: RunFlaParam, RunFlaParamAsStr interface functions renamed to RunFlaArg,
+RunFlaArgAsStr
 - Changed: Information about last operation result in TRunFlaError record
-- Changed: Built-in function find() returns offset if empty template
+- Changed: Built-in function find() returns offset on empty template
 - Changed: Built-in function unitstr() requres prefix mode argument
 

@@ -21,7 +21,7 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="RFDemoUnit"/>
         <EditorIndex Value="19"/>
-        <CursorPos X="39" Y="5"/>
+        <CursorPos Y="5"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -279,7 +279,7 @@
         <EditorIndex Value="11"/>
         <TopLine Value="384"/>
         <CursorPos X="10" Y="397"/>
-        <UsageCount Value="95"/>
+        <UsageCount Value="96"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -490,9 +490,7 @@
       <Unit>
         <Filename Value="..\RunFormula\runformula.pas"/>
         <UnitName Value="RunFormula"/>
-        <IsVisibleTab Value="True"/>
-        <TopLine Value="34"/>
-        <CursorPos X="50" Y="74"/>
+        <CursorPos X="55" Y="10"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -500,7 +498,7 @@
         <Filename Value="..\RunFormula\runflaerr.inc"/>
         <EditorIndex Value="8"/>
         <TopLine Value="22"/>
-        <CursorPos X="50" Y="67"/>
+        <CursorPos Y="67"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -514,7 +512,7 @@
       <Unit>
         <Filename Value="..\RunFormula\runflaopt.inc"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="4" Y="22"/>
+        <CursorPos X="28" Y="9"/>
         <UsageCount Value="98"/>
       </Unit>
       <Unit>
@@ -536,7 +534,6 @@
       <Unit>
         <Filename Value="..\RunFormula\runflaparse.inc"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="14"/>
         <CursorPos X="3" Y="27"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
@@ -583,8 +580,8 @@
       <Unit>
         <Filename Value="..\Example\runflaexample.txt"/>
         <EditorIndex Value="21"/>
-        <TopLine Value="91"/>
-        <CursorPos X="29" Y="20"/>
+        <TopLine Value="10"/>
+        <CursorPos X="61" Y="16"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="Text"/>
@@ -636,9 +633,10 @@
       </Unit>
       <Unit>
         <Filename Value="..\RunFormula\runflatext.inc"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="4"/>
-        <TopLine Value="146"/>
-        <CursorPos X="19" Y="146"/>
+        <TopLine Value="537"/>
+        <CursorPos X="72" Y="539"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -664,8 +662,8 @@
       <Unit>
         <Filename Value="..\Changelog\runflachangelog.txt"/>
         <EditorIndex Value="20"/>
-        <TopLine Value="69"/>
-        <CursorPos X="32" Y="6"/>
+        <TopLine Value="70"/>
+        <CursorPos X="54" Y="98"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="Text"/>
@@ -924,7 +922,7 @@
       </Position>
       <Position>
         <Filename Value="..\RunFormula\runformula.pas"/>
-        <Caret Line="74" Column="50" TopLine="58"/>
+        <Caret Line="74" Column="50" TopLine="55"/>
       </Position>
     </JumpHistory>
     <RunParams>
