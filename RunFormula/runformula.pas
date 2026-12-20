@@ -454,8 +454,8 @@ begin
 end;
 
 function RunFlaExecStr(constref Fla:string; FlaVar:TRunFlaVar=nil):string;
-var Error : TRunFlaError = (Code : Unknown);              //DONE -oRFla.Main -cRev.2026.05.03: Func RunFlaExecStr
-    R : TValRec;             // prevent filling
+var Error : TRunFlaError;                                 //DONE -oRFla.Main -cRev.2026.05.03: Func RunFlaExecStr
+    R : TValRec;
 begin
   Result:=EmptyStr;
   Result:=AsStr(Exec(Fla, Error, FlaVar, @R), true);
@@ -463,8 +463,8 @@ begin
 end;
 
 function RunFlaExecVrt(constref Fla:string; FlaVar:TRunFlaVar=nil):TRFVariant;
-var Error : TRunFlaError = (Code : Unknown);              //DONE -oRFla.Main -cRev.2026.09.30: Proc RunFlaExecVrt
-    R : TValRec;             // prevent filling
+var Error : TRunFlaError;                                 //DONE -oRFla.Main -cRev.2026.09.30: Proc RunFlaExecVrt
+    R : TValRec;
 begin
   AsVrt(Exec(Fla, Error, FlaVar, @R), Result);
   FreeValue(@R);

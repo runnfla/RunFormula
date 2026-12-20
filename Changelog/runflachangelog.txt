@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Changelog
-//  Rev. 14.12.2026
+//  Rev. 20.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -19,21 +19,20 @@
 - First RunFormula release
 
 ===== Version 0.1.b - 1.06.2026 =====
-- Changed: Error message structure is updated
-- Changed: Phy renamed to Dim in callback function arguments
+- Changed: Error message structure updated
 - Added: Physical dimension handling
-- Changed: Char value is converted to a Variant of type byte
+- Changed: Char value converted to Variant of type byte
 
 ===== Version 0.2 - 23.07.2026 =====
-- Fixed: Incorrect error position in qtx() function
+- Fixed: Incorrect error position in qtx() built-in function
 - Added: New built-in functions - margin(), ball(), arg(), conj(), rect(), floor(),
 ceil(), find(), substr(), hexstr(), unitstr()
 - Changed: Built-in functions logic (detailed in help) - frac(), trunc()
 - Removed: Built-in function - int()
 - Added: New constant - MaxInt
 - Added: New error codes - RangeType, CommaDigit, InvalidType
-- Changed: Digit is not allowed immediately after a comma or semicolon - space or
-separator is required
+- Changed: Digit not allowed immediately after a comma or semicolon - space or
+separator required
 - Fixed: Decimal separator is always a dot, regardless of system locale
 - Added: CGS and Astronomical units of measurement
 - Fixed: Memory access violation caused by certain errors
@@ -51,7 +50,7 @@ numeric format without backticks for units
 - Changed: Built-in functions value(), convert() are renamed to val(), conv()
 - Added: New constant - MinInt
 - Changed: Built-in function abs(char) returns an integer value
-- Changed: Error codes InvalidStrVal, InvalidArrVal, IllegalDim are ranamed to
+- Changed: Error codes InvalidStrVal, InvalidArrVal, IllegalDim renamed to
 StrDisallow, ArrDisallow, DimDisallow
 - Added: New error code - NoneDisallow
 - Changed: Built-in function val() raises an exception instead of returning None
@@ -59,7 +58,7 @@ StrDisallow, ArrDisallow, DimDisallow
 ===== Version 0.2c - 28.09.2026 =====
 - Removed: Error codes - OffsetUnit, IncompType_NI, IncompType_NF, IncompType_NC,
 IncompType_NG
-- Fixed: The result type for integer-bounded interval multiplication and exponentiation
+- Fixed: Result type for integer-bounded interval multiplication and exponentiation
 - Changed: Assigning a physical dimension to a char is disallowed
 - Changed: Built-in function sign() is disallowed for None and string values
 - Fixed: Allowing units with offset in composite dimensions
@@ -70,31 +69,32 @@ IncompType_NG
 ===== Develop branch changes =====
 - Changed: Variant replaced with custom variant record for transferring values
 - Changed: None represents a distinct value type
-- Added: New built-in function - tick(), for(), cbrt(), in(), hypot(), span()
-signif() case() replace()
+- Added: New built-in functions - tick(), for(), cbrt(), in(), hypot(), span(),
+signif(), case(), replace()
 - Added: New binary operators - in +~ -~ *~ /~ *.
-- Fixed: Underscores handling in variable names
-- Fixed: Dimension prefix resolution for complex number, interval and negative values
+- Fixed: Handling of underscores in variable names
+- Fixed: Dimension prefix resolution for complex numbers, intervals, and
+negative values
 - Added: New error codes - FloatDisallow CplexDisallow RangeDisallow EmptyString
 LoopTimeOut
 - Removed: Error codes - InvalidType IncompType_FI IncompType_CI IncompType_GI
 IncompType_CF IncompType_CG
-- Added: Relative range offset in universal number format
+- Added: Relative range offset in universal numeric format
 - Fixed: Integer-bounded interval exponentiation
 - Changed: Built-in function result() renamed to abort()
 - Changed: Value type codes
 - Added: Timeout for functions performing cyclic calculations
 - Removed: % operator as alias for mod
-- Fixed: Memory leak while string handling
+- Fixed: Memory leak in string handling
 - Added: Underscores as visual digit separators
 - Added: Dots as unit separators
-- Changed: Round mode for complex numbers in round() buil-in function
+- Changed: Rounding mode for complex numbers in round() built-in function
 - Added: Octal format for integers
-- Changed: VariantError, ParamNumber erorr codes are renamed to InvalidVariant,
+- Changed: VariantError, ParamNumber error codes renamed to InvalidVariant,
 ArgNumber
 - Changed: RunFlaParam, RunFlaParamAsStr interface functions renamed to RunFlaArg,
 RunFlaArgAsStr
 - Changed: Information about last operation result in TRunFlaError record
 - Changed: Built-in function find() returns offset on empty template
-- Changed: Built-in function unitstr() requres prefix mode argument
+- Changed: Built-in function unitstr() requires prefix mode argument
 
