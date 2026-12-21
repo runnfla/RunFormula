@@ -17,6 +17,7 @@
 
 // TODO -oRFla.Parse -cRev.2026.05.03: move Buf to MemList
 // TODO -oRFla.Parse -cRev.2026.11.29: remove tag None
+// TODO -oRFla.Parse -cRev.2026.12.21: 5 ** -2 generate None error but parse error needed
 
 procedure FillError(Err:TRunFlaErrCode; P:pointer=nil);   //DONE -oRFla.Parse -cRev.2026.05.01: Proc FillError
 begin
