@@ -20,7 +20,7 @@
 // TODO -oRFla.Main -cRev.2026.11.16: make Global()
 // TODO -oRFla.Main -cRev.2026.11.16: make RO flag in TRunFlaVar
 // TODO -oRFla.Main -cRev.2026.11.16: review $IMPLICITEXCEPTIONS OFF
-// TODO -oRFla.Main -cRev.2026.12.16: review error handling while empty script
+// TODO -oRFla.Main -cRev.2026.12.16: review error handling on empty script
 
 unit RunFormula;
 

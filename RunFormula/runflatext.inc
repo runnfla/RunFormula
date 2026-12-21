@@ -538,12 +538,16 @@ begin
                 end;
       2       : begin                         // "
                   Int:=byte(I);
-                  VType:=VChar;                 // не все форматы для ASCII !!
+                  VType:=VChar;
                 end;
-      $171,                                   // 0+0 "+0
+      $171,                                   // 0+0 0+" "+0 "+"
+      $172,
       $271,
+      $272,
       $B171D,                                 // [0+0] ["+0]
-      $B271D  : if (not flg) or Plus(IL, I, Int) or Plus(IL, -I, IBnd) then begin
+      $B172D,
+      $B271D,
+      $B272D  : if (not flg) or Plus(IL, I, Int) or Plus(IL, -I, IBnd) then begin
                   if F>0 then RaiseError(InvalidFormat);
                   Flo:=FL+F;
                   Img:=FL-F;
@@ -552,7 +556,7 @@ begin
                   if I>0 then RaiseError(InvalidFormat);
                   VType:=VIGap;
                 end;
-      $1A1,                                   // 0:0 0:" ":0 ":"
+      $1A1,                                   //  0:0 0:" ":0 ":"
       $1A2,
       $2A1,
       $2A2,
@@ -595,10 +599,8 @@ begin
                   Img:=F;
                   VType:=VGap;
                 end;
-      $1715,                                   // 0+0% "+0%
-      $2715,
-      $B1715D,                                 // [0+0%]  ["+0%]
-      $B2715D  : begin
+      $1715,                                   //  0+0%
+      $B1715D : begin                          // [0+0%]
                   if F>0 then RaiseError(InvalidFormat);
                   Flo:=(F*0.01+1)*FL;
                   Img:=(1-F*0.01)*FL;       // test img>flo

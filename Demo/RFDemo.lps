@@ -279,7 +279,7 @@
         <EditorIndex Value="11"/>
         <TopLine Value="665"/>
         <CursorPos X="30" Y="678"/>
-        <UsageCount Value="97"/>
+        <UsageCount Value="99"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -490,8 +490,8 @@
       <Unit>
         <Filename Value="..\RunFormula\runformula.pas"/>
         <UnitName Value="RunFormula"/>
-        <TopLine Value="55"/>
-        <CursorPos X="58" Y="463"/>
+        <TopLine Value="64"/>
+        <CursorPos X="31" Y="7"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -513,8 +513,8 @@
       <Unit>
         <Filename Value="..\RunFormula\runflaopt.inc"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="54" Y="13"/>
-        <UsageCount Value="98"/>
+        <CursorPos X="56" Y="10"/>
+        <UsageCount Value="99"/>
       </Unit>
       <Unit>
         <Filename Value="..\RunFormula\runfladef.inc"/>
@@ -528,12 +528,13 @@
         <Filename Value="..\RunFormula\runflalib.inc"/>
         <EditorIndex Value="3"/>
         <TopLine Value="521"/>
-        <CursorPos X="41" Y="529"/>
+        <CursorPos X="29" Y="529"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="..\RunFormula\runflaparse.inc"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
         <CursorPos X="3" Y="27"/>
         <UsageCount Value="100"/>
@@ -635,8 +636,8 @@
       <Unit>
         <Filename Value="..\RunFormula\runflatext.inc"/>
         <EditorIndex Value="4"/>
-        <TopLine Value="585"/>
-        <CursorPos X="59" Y="593"/>
+        <TopLine Value="544"/>
+        <CursorPos X="12" Y="550"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -661,9 +662,9 @@
       </Unit>
       <Unit>
         <Filename Value="..\Changelog\runflachangelog.txt"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="20"/>
-        <CursorPos X="33" Y="5"/>
+        <TopLine Value="5"/>
+        <CursorPos Y="5"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="Text"/>
@@ -775,7 +776,7 @@
       <Unit>
         <Filename Value="..\Optional\rfvector.inc"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="37" Y="6"/>
+        <CursorPos X="30" Y="3"/>
         <UsageCount Value="25"/>
       </Unit>
       <Unit>
@@ -815,15 +816,7 @@
         <UsageCount Value="4"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="..\RunFormula\runflaerr.inc"/>
-        <Caret Line="75" Column="9" TopLine="51"/>
-      </Position>
-      <Position>
-        <Filename Value="..\RunFormula\runformula.pas"/>
-        <Caret Line="63" Column="25" TopLine="61"/>
-      </Position>
+    <JumpHistory HistoryIndex="27">
       <Position>
         <Filename Value="..\RunFormula\runformula.pas"/>
         <Caret Line="63" TopLine="55"/>

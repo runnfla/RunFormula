@@ -226,13 +226,13 @@ procedure TDemoForm.LoopButtonClick(Sender: TObject);
 var err : TRunFlaError;
     v : TRFVariant;
     s, src : string;
-    i : SizeInt;
+    N, i : SizeInt;
     tick : QWord;
     vr : boolean;
 begin
   ResultMemo.Clear;
   try
-    i:=StrToInt(InputBox('Loop count:', '', ''));
+    N:=StrToInt(InputBox('Loop count:', '', ''));
   except
     exit;
   end;
@@ -241,13 +241,13 @@ begin
   if ByteCodeCheckBox.Checked then begin
     src:=RunFlaParse(src, err);
     tick:=GetTickCount64;
-    if err.Code=OK then for i:=1 to i do begin
+    if err.Code=OK then for i:=1 to N do begin
       if vr then v:=RunFlaExecVrt(src, err) else s:=RunFlaExecStr(src, err);
       if err.Code<>OK then break;
     end;
   end else begin
     tick:=GetTickCount64;
-    for i:=1 to i do begin
+    for i:=1 to N do begin
       s:=RunFlaParse(src, err);
       if vr then v:=RunFlaExecVrt(s, err) else s:=RunFlaExecStr(s, err);
       if err.Code<>OK then break;
@@ -258,10 +258,10 @@ begin
     FlaSynEdit.SelStart:=Position+1;
     FlaSynEdit.SelEnd:=Position+2;
   end else begin
-    src:='Done at '+FloatToStr((GetTickCount64-tick)/1000)+' sec';;
+    src:='Completed '+IntToStr(N)+' cycles in '+FloatToStr((GetTickCount64-tick)/1000)+' sec';;
     ShowMessage(src);
-    ResultMemo.Append(src);
     if not vr then ResultMemo.Append(s);
+    ResultMemo.Append(src);
   end;
 end;
 
