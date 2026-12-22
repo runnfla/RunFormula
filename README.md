@@ -1,6 +1,6 @@
 # RunFormula
 
-`RunFormula` is a module for FreePascal and Lazarus intended to evaluate mathematical expressions and physics formulas provided as text, with scripting language support and physical dimension handling.
+RunFormula is a module for FreePascal and Lazarus intended to evaluate mathematical expressions and physics formulas provided as text, with scripting language support and physical dimension handling.
 
 Supported data types:\
 &nbsp; - integers in decimal, hexadecimal and binary formats\
@@ -49,11 +49,13 @@ The `RunFlaParse` function compiles the source script passed via its Fla paramet
 
 The result of `RunFlaExecStr` is a string, while `RunFlaExecVrt` returns a variant record.
 
+#### Add-ons
+
 The `Optional` directory contains add-on modules:\
 &nbsp; - 2D Radius-Vector operations\
 &nbsp; - Uncertainty Calculation
 
-For more information on using `RunFormula`, please refer to the help files in the [Help](https://github.com/runnfla/RunFormula/blob/main/Help) directory (available in both English and Russian). Feel free to ask questions in [Discussions](https://github.com/runnfla/RunFormula/discussions).
+For more information on using RunFormula, please refer to the help files in the [Help](https://github.com/runnfla/RunFormula/blob/main/Help) directory (available in both English and Russian). Feel free to ask questions in [Discussions](https://github.com/runnfla/RunFormula/discussions).
 
 \--\
 **Author:** Alexander Torubarov\
