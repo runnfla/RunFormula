@@ -1,6 +1,6 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
-//  Optional Uncertainty Calculation Add-on
+//  Optional Uncertainty Calculation Plug-in
 //  Rev. 20.11.2026
 
 //  Author: Alexander Torubarov

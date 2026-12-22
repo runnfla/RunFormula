@@ -1,6 +1,6 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
-//  Optional 2D Radius-Vector Add-on
+//  Optional 2D Radius-Vector Plug-in
 //  Rev. 2.11.2026
 
 //  Author: Alexander Torubarov

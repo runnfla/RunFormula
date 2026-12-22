@@ -1,7 +1,7 @@
 <pre>
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
-//  Uncertainty Calculation Add-on Help
+//  Uncertainty Calculation Plug-in Help
 //  Rev. 23.11.2026
 
 //  Author: Alexander Torubarov
