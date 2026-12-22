@@ -51,7 +51,7 @@ The result of `RunFlaExecStr` is a string, while `RunFlaExecVrt` returns a varia
 
 #### Plug-ins
 
-The `Optional` directory contains add-on modules:\
+The `Optional` directory contains plug-in modules:\
 &nbsp; - 2D Radius-Vector operations\
 &nbsp; - Uncertainty Calculation
 
