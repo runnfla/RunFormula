@@ -25,12 +25,12 @@ Minimal dependencies (only SysUtils in the base configuration).
 &nbsp; - Copy all files from the `RunFormula` directory (`runformula.pas` and all `.inc` files) to your project or a separate directory;\
 &nbsp; - Edit the `runflaopt.inc` file if you need to include plug-in modules;\
 &nbsp; - Add `RunFormula` to the `uses` clause of either the `interface` or `implementation` section. For example, like this:
-```
+```pascal
 implementation
 uses RunFormula;
 ```
 or, if using a separate directory:
-```
+```pascal
 implementation
 uses RunFormula in 'RunFormula/runformula.pas';
 ```
@@ -38,11 +38,11 @@ uses RunFormula in 'RunFormula/runformula.pas';
 #### Using RunFormula in a host application
 
 The simplest way is to call `RunFlaParse` function and then pass its output to the `RunFlaExecStr` or `RunFlaExecVrt` functions. For example:
-```
+```pascal
 ShowMessage( RunFlaExecStr( RunFlaParse('9 * 3')));  // displays 27
 ```
 or, with physical units:
-```
+```pascal
 ShowMessage( RunFlaExecStr( RunFlaParse('g = 9.8`N/kg`, t = 5, g * t`s` ** 2 / 2')));  // displays 122.5 m
 ```
 The `RunFlaParse` function compiles the source script passed via its Fla parameter into bytecode. The `RunFlaExecStr` or `RunFlaExecVrt` functions execute the script bytecode passed via their Fla parameter.
