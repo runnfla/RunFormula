@@ -23,7 +23,7 @@ Minimal dependencies (only SysUtils in the base configuration).
 #### Integrating RunFormula into your project
 
 &nbsp; - Copy all files from the `RunFormula` directory (`runformula.pas` and all `.inc` files) to your project or a separate directory;\
-&nbsp; - Edit the `runflaopt.inc` file if you need to include add-on modules;\
+&nbsp; - Edit the `runflaopt.inc` file if you need to include plug-in modules;\
 &nbsp; - Add `RunFormula` to the `uses` clause of either the `interface` or `implementation` section. For example, like this:
 ```
 implementation
