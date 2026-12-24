@@ -688,7 +688,7 @@ A script can use functions declared directly within the script itself (script fu
 ```
 A script function is declared as follows:
 <pre>
-  func <name>( &lt;formal parameters separated by [,;]&gt; ) [,;]
+  func &lt;name&gt;( &lt;formal parameters separated by [,;]&gt; ) [,;]
     one or more expressions separated by [,;]
     the result of the function = the result of the last expression
   endfunc
@@ -917,7 +917,7 @@ The offset of the argument is calculated as follows:
 
 For example, the offsets for a function having 3 arguments:
 
-&nbsp; name(<offset = -3>, <offset = -2>, <offset = -1>)
+&nbsp; name(&lt;offset = -3&gt;, &lt;offset = -2&gt;, &lt;offset = -1&gt;)
 
 **Attention:** The value of an argument (including those of built-in functions) is evaluated each time it is requested by the `RunFlaArg` function. If no request is performed, the value of the argument is not evaluated.
 
