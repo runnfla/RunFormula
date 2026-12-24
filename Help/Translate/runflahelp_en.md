@@ -637,7 +637,7 @@ re(X) & " +- " & signif(margin(X), 2);   // result 1.23 +- 0.11
 
 `substr(<string>, <interval>)` - returns the section of the string whose start and end positions are specified by an interval with integer boundaries. Positions in the string are counted starting from 0. If the left or right boundary of the interval lies outside the string, it is reduced to the beginning and the end of the string respectively. If the interval lies entirely outside the string, it returns an empty string. If the returned value is a single character, it is returned as an ASCII character.
 
-`replace(<string>, <pattern>, <replacement>)` - searches for all occurrences of the pattern in the string and replaces them with the string `<replacement>`. The pattern must be non-empty. Comparison of the pattern with the string is performed case-sensitively (byte-wise).
+`replace(<string>, <pattern>, <replacement>)` - searches for all occurrences of the pattern in the string and replaces them with the `<replacement>` string. The pattern must be non-empty. Comparison of the pattern with the string is performed case-sensitively (byte-wise).
 
 `val(<string>)` - converts the string specified in the unified numeric format into a numeric value
 
@@ -688,7 +688,7 @@ A script can use functions declared directly within the script itself (script fu
 ```
 A script function is declared as follows:
 <pre>
-  func <name>( <formal parameters separated by [,;]> ) [,;]
+  func <name>( \<formal parameters separated by [,;]> ) [,;]
     one or more expressions separated by [,;]
     the result of the function = the result of the last expression
   endfunc
