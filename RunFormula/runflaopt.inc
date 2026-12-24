@@ -1,6 +1,6 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
-//  Optional plug-in connector
+//  Optional Add-ons connector
 //  Rev. 3.11.2026
 
 //  Author: Alexander Torubarov
@@ -17,9 +17,9 @@
 
 // TODO -oRFla.Opt -cRev.2026.00.00:
 
-// {$include ../Optional/rfvector.inc}         // 2D Radius-Vector Plug-in
+// {$include ../Optional/rfvector.inc}         // 2D Radius-Vector Add-on
 
-// {$include ../Optional/rfuncert.inc}         // Uncertainty Calculation Plug-in
+// {$include ../Optional/rfuncert.inc}         // Uncertainty Calculation Add-on
 
 {$ifdef runfla_optface}
 {$include runflamsg.inc}                    // Error messages
