@@ -1496,11 +1496,11 @@ begin
   FuncReg('margin', @Fla_MARGIN);
   FuncReg('range', @Fla_RANGE);
   FuncReg('ball', @Fla_BALL);
-  FuncReg('span', @Fla_SPAN);             // --> AddOn
+  FuncReg('span', @Fla_SPAN);             // --> add-on
   FuncReg('frac', @Fla_FRAC);
   FuncReg('trunc', @Fla_TRUNC);
-  FuncReg('floor', @Fla_FLOOR);
-  FuncReg('ceil', @Fla_CEIL);
+  FuncReg('floor', @Fla_FLOOR);           // --> add-on
+  FuncReg('ceil', @Fla_CEIL);             // --> add-on
   FuncReg('round', @Fla_ROUND);
   FuncReg('signif', @Fla_SIGNIF);
   FuncReg('sign', @Fla_SIGN);
@@ -1522,7 +1522,7 @@ begin
   FuncReg('cbrt', @Fla_CBRT);
   FuncReg('arctan', @Fla_ARCTAN);
   FuncReg('abs', @Fla_ABS);
-  FuncReg('hypot', @Fla_HYPOT);           // --> AddOn
+  FuncReg('hypot', @Fla_HYPOT);           // --> add-on
   FuncReg('char', @Fla_CHAR);
   FuncReg('compare', @Fla_COMPARE);
   FuncReg('match', @Fla_MATCH);
