@@ -42,7 +42,7 @@ Minimal dependencies (only SysUtils in the base configuration).
 #### 1.a. Integrating RunFormula into a project
 
 &nbsp; - Copy all files from the `RunFormula` directory (`runformula.pas` and all `.inc` files) into the project or into a separate directory;\
-&nbsp; - Edit the `runflaopt.inc` file to enable additional add-on modules;\
+&nbsp; - Edit the `runflaopt.inc` file to include add-on modules;\
 &nbsp; - Add `RunFormula` to the `uses` clause of the `interface` or `implementation` section, for example:
 ```pascal
 implementation
@@ -180,7 +180,7 @@ An interval in text form is represented in the following format:
 
 The boundaries of an interval are integers or floating-point numbers. The left boundary of an interval is always less than or equal to the right one. An interval includes its boundaries.
 
-In certain specified cases an interval is required to have integer boundaries. An interval with floating-point boundaries can be converted to an interval with integer boundaries using the built-in trunc() function.
+In certain specified cases an interval is required to have integer boundaries. An interval with floating-point boundaries can be converted to an interval with integer boundaries using the trunc() built-in function.
 
 In a script, an interval can be specified using the unified numeric format (square brackets). For example:
 ```
@@ -212,7 +212,7 @@ RunFormula has no dedicated boolean values. The following values are interpreted
 &nbsp; - interval [0:0]\
 &nbsp; - empty text string\
 &nbsp; - ASCII character with code 0x0 ("^@")\
-&nbsp; - None value having any dimension\
+&nbsp; - None value\
 The remaining values are interpreted as True. Values must be dimensionless.
 
 The result of comparison operations (== <> < > <= >= in) is the integer 0 (False) or -1 (True). 
@@ -258,7 +258,7 @@ Expressions in a group are separated by a comma or a semicolon. For example:
 ```
 Brackets with expressions can be nested into each other. A comma or a semicolon can be placed after the last expression before the closing bracket.
 
-Instead of round parentheses, the keywords "do" and "end" can be used for the same purpose, for example:
+Instead of round parentheses, the keywords "do" and "end" can be used for the same purpose. For example:
 ```
   do
     X = 10;
@@ -354,13 +354,13 @@ The assignment (=) and integer exponentiation (**) operations are right-associat
 
 Comparison of values of some types has the following features.
 
-For complex numbers, intervals and None, the "greater than" (>), "less than" (<), "greater than or equal" (>=), "less than or equal" (<=) operators, as well as the built-in compare() function, are not allowed.
+For complex numbers, intervals and None, the "greater than" (>), "less than" (<), "greater than or equal" (>=), "less than or equal" (<=) operators, as well as the compare() built-in function, are not allowed.
 
 Complex numbers are equal if their real and imaginary parts are equal.
 
 Intervals are equal if their left and right boundaries are equal.
 
-An interval is included in the compared interval (in particular, in the inclusion operator (in) and in the built-in functions in(), case()) if its left and right boundaries lie inside the compared interval. For example:
+An interval is included in the compared interval (in particular, in the inclusion operator (in) and in the in(), case() built-in functions) if its left and right boundaries lie inside the compared interval. For example:
 ```
   X = [3:8] in [3:12];    // result -1 (True)
   X = [6:12] in [3:12];   // result -1 (True)
@@ -382,7 +382,7 @@ A string is greater than another string if its length is greater. If the string 
 
 #### 4.a. Units of measurement
 
-A physical dimension, which is expressed through powers of base units of measurement, can be assigned to a numeric value. The range of the exponent of base units in a dimension is from -127 to 127. In 64-bit systems up to 8 base units are allowed in a dimension, in 32-bit systems - up to 4, in 16-bit systems - up to 2. There can be an unlimited number of derived units of measurement.
+A physical dimension, which is expressed through powers of base units of measurement, can be assigned to a numeric value. The exponent range of base units in a dimension is from -127 to 127. In 64-bit systems up to 8 base units are allowed in a dimension, in 32-bit systems - up to 4, in 16-bit systems - up to 2. There can be an unlimited number of derived units of measurement.
 
 #### 4.b. Dimension syntax
 
@@ -479,7 +479,7 @@ The half-width (deviation from the midpoint) can be specified as a relative devi
 ```
   X = [10+-2%] + [20 +- 5 %]    // result [28.8:31.2]
 ```
-Also, the colon character (":") can be used to specify the minimum left and maximum right boundary. For example:
+Also, the colon character (":") can be used to specify the minimum left or maximum right boundary. For example:
 ```
   X = [::0] + [0::];    // result [-9223372036854775807:9223372036854775807]
   X = [::0.0] + [0.0::];  // result [-1.79769313486231E308:1.79769313486231E308]
@@ -500,13 +500,13 @@ The physical dimension can be specified after a numeric value. The physical dime
 
 RunFormula has a predefined set of built-in functions. All functions, except for the specified cases, support all valid argument types.
 
-Functions performing cyclic computations have an optional argument - timeout - the time within which the loop must complete. The timeout is specified as a positive integer number of seconds from the start of script execution. If the timeout is not specified, it equals 10 seconds. If a zero timeout is specified, no control of the loop execution time is performed.
+Functions performing cyclic computations have an optional argument - timeout - the time within which the loop must complete. The timeout is specified as a positive integer number of seconds from the start of script execution. If the timeout is not specified, it equals 10 seconds. If a zero timeout is specified, loop execution time is not checked.
 
 #### 6.a. Flow control functions
 
 `abort([result])` - immediate termination of the script. An optional value of the script result can be specified. If the result is not specified, the result of the script will be None.
 
-`exit([result])` - immediate exit from the script function. An optional value of the function result can be specified. If the result is not specified, the result of the function will be None. If `exit([result])` function is executed in the global block of the script, the execution of the entire script is immediately terminated (accordingly, the result of the script will be the result specified in the exit() function, or None).
+`exit([result])` - immediate exit from the script function. An optional value of the script function result can be specified. If the result is not specified, the result of the script function will be None. If `exit([result])` function is executed in the global block of the script, the execution of the entire script is immediately terminated (accordingly, the result of the script will be the result specified in the exit() function, or None).
 
 **Note:** For early termination of the script, it is recommended to use the exit() function in the global block instead of abort().
 
@@ -514,7 +514,7 @@ Functions performing cyclic computations have an optional argument - timeout - t
 
 `continue()` - immediate iteration of the loop
 
-**Attention:** When the exit(), break(), or continue() functions are used in the flow of evaluating the actual value of a function argument, their result (or None, if the result is not specified) is passed as the value of the corresponding argument, and the function itself is executed. This can lead to a script execution error.
+**Attention:** When the exit(), break(), or continue() functions are used in the flow of evaluating the actual value of a function argument, their result (or None, if the result is not specified) is passed as the value of the corresponding argument, and the function itself is executed. This can cause a script execution error.
 
 `if(<condition>, <argument 1> [, argument 2])` - if the condition is true (not equal to 0 (False)), the value of argument 1 is returned. If the condition is false (equal to 0 (False)), the value of argument 2 is returned, if it is specified, otherwise None.
 
@@ -606,7 +606,7 @@ Functions performing cyclic computations have an optional argument - timeout - t
 
 #### 6.e. Rounding functions
 
-`frac(<argument>)` - returns the fractional part of the argument. The fractional part is always positive and is calculated as the mathematical fractional part of the number, i.e. as the difference between the number and its rounding toward minus infinity. For a complex number, the fractional part is calculated separately for the real and imaginary parts. For an integer and an ASCII character, returns floating-point 0. The function is not allowed for an interval. For example:
+`frac(<argument>)` - returns the fractional part of the argument. The fractional part is always positive and is calculated as the mathematical fractional part of the number, i.e. as the difference between the number and its rounding to the nearest smaller integer. For a complex number, the fractional part is calculated separately for the real and imaginary parts. For an integer and an ASCII character, returns floating-point 0. The function is not allowed for an interval. For example:
 ```
   X = frac(1.3);    // result 0.3
   X = frac(-1.3);   // result 0.7
@@ -672,7 +672,7 @@ re(X) & " +- " & signif(margin(X), 2);   // result 1.23 +- 0.11
   conv(293.15 `K`, "degC")      // result 20
 ```
 
-`unitstr(<argument>, <with prefix>)` - returns the dimension of the argument as a string. If the boolean argument <with prefix> is true (not equal to 0 (False)), the selection of a suitable prefix is performed. If the argument has no dimension, it returns an empty string.
+`unitstr(<argument>, <with prefix>)` - returns the dimension of the argument as a string. If the boolean argument `<with prefix>` is true (not equal to 0 (False)), the selection of a suitable prefix is performed. If the argument has no dimension, it returns an empty string.
 
 ### 7. Script functions
 
