@@ -49,9 +49,9 @@ The `RunFlaParse` function compiles the source script passed via its Fla paramet
 
 The result of `RunFlaExecStr` is a string, while `RunFlaExecVrt` returns a variant record.
 
-#### Plug-ins
+#### Add-ons
 
-The `Optional` directory contains plug-in modules:\
+The `Optional` directory contains add-on modules:\
 &nbsp; - 2D Radius-Vector operations\
 &nbsp; - Uncertainty Calculation
 
