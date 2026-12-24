@@ -231,7 +231,7 @@ begin
   while (P<Fin) and (P^<=#$20) do inc(P);
   while (P<Fin) and ((Fin-1)^<=#$20) do dec(Fin);
 //  if P=Fin then RaiseError(UnexpectedEnd);
-//  if PWord(P)^=Unt1s then begin
+//  if PWord(P)^=Unt1s then begin                // какой ошибкой возвращать строку из одних пробелов ??
 //    inc(P, 2);
 //    while (P<Fin) and (P^<=#$20) do inc(P);
 //    mf:=true;

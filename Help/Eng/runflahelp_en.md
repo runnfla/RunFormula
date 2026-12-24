@@ -2,7 +2,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  RunFormula Help
-//  Rev. 22.12.2026
+//  Rev. 24.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -756,7 +756,7 @@ Variant records of the `TRFVariant` type are used for passing values between Run
 The `TRFVariant` record has the following fields:
 <pre>
   VrType            : type of the passed value
-  Dim               : physical dimension (0, if there is no dimension)
+  Dim               : physical dimension (0, if no dimension)
   Str               : text string
   Int               : integer
   Float             : floating-point number, real part of a complex number
@@ -791,7 +791,7 @@ end;
 
 ### 10. Variable initialization during script execution
 
-Variables can be dynamically initialized during script execution with the help of an external callback function (the variable initialization function) of the following type:
+Variables can be dynamically initialized during script execution using an external callback function (the variable initialization function) of the following type:
 <pre>
   TRunFlaVar = function(constref Name : string; var Save : boolean):TRFVariant;
 Function parameters:
@@ -800,11 +800,7 @@ Function parameters:
 </pre>
 The variable initialization function must be global or be a static method of a class. The pointer to the function is passed to the `RunFlaExecStr/RunFlaExecVrt` functions through the FlaVar parameter.
 
-If the variable initialization function returns the value of the Save parameter equal to True, then a variable with the specified name and value is created in the global scope of the script, and further requests of the value of this variable are not performed.
-
-If the variable initialization function returns the value of the Save parameter equal to False, the request of the value of the variable is performed at each reference to it in the script.
-
-The value of the Save parameter is set to True by default.
+If the variable initialization function returns the value of the Save parameter equal to True, then a variable with the specified name and value is created in the global scope of the script, and further requests of the value of this variable are not performed. If the variable initialization function returns the value of the Save parameter equal to False, the request of the value of the variable is performed at each reference to it in the script. The value of the Save parameter is set to True by default.
 
 For example, let us define the following variable initialization function:
 ```pascal
@@ -821,7 +817,7 @@ ShowMessage(RunFlaExecStr(RunFlaParse('A & A'), Error, @MyRunFlaVar));
 *For the Error parameter, see the help section on error handling.*\
 The result will be the display of a message consisting of two concatenated strings entered by the user.
 
-**Attention:** The Name parameter of the variable initialization function has a correct value only during script execution by the `RunFlaExecStr/RunFlaExecVrt` functions. If the value of the Name parameter is needed also afterwards, it should be copied into a new string, for example, as follows:
+**Attention:** The Name parameter of the variable initialization function is valid only during script execution by the `RunFlaExecStr/RunFlaExecVrt` functions. If the value of the Name parameter is needed also afterwards, it should be copied into a new string, for example, as follows:
 ```pascal
   S:=Name;
   UniqueString(S);
@@ -921,12 +917,12 @@ For example, the offsets for a function having 3 arguments:
 
 **Attention:** The value of an argument (including those of built-in functions) is evaluated each time it is requested by the `RunFlaArg` function. If no request is performed, the value of the argument is not evaluated.
 
-In addition, there is the `RunFlaArgAsStr` function, returning the value of the argument in the form of a string.
+In addition, the `RunFlaArgAsStr` function returns the argument value as a string.
 
 #### 12.d. Example of a user-defined function
 
 Let us define the `MyIF()` function:
-```
+```pascal
 function MyIF(ArgCount : SizeInt; Context : pointer):TRFVariant;
 begin
   if ArgCount<>3 then RunFlaRaise(ArgNumber);  // number of arguments checking
@@ -936,18 +932,18 @@ begin
 end;
 ```
 Let us register the `MyIF()` function with error check:
-```
+```pascal
 if RunFlaFuncReg('myif', @MyIF)<>OK then ShowMessage('Registration Error');
 ```
 Now, the result of the script
 ```
-  X=10, Y=20, MyIf(10, X+10, Y-20)
+  X=10, MyIf(10, X+10, Y-20)
 ```
 will be 20. At the same time, the evaluation of the third argument (Y-20) is not performed.
 
 ### 13. Bytecode execution
 
-The result of the `RunFlaParse` function (the byte code of the script) can be saved and repeatedly executed by the `RunFlaExecStr/RunFlaExecVrt` functions. At the same time, the following conditions must be observed:\
+The result of the `RunFlaParse` function (the bytecode of the script) can be saved and repeatedly executed by the `RunFlaExecStr/RunFlaExecVrt` functions. At the same time, the following conditions must be observed:\
 &nbsp; - user-defined functions must be registered to the same extent as at the call of the `RunFlaParse` function;\
 &nbsp; - to obtain information about an error, the Code field of the `TRunFlaError` record and the `RunFlaErrCode` global variable must be initialized with the OK (0) code;\
 &nbsp; - when the configuration of add-on modules changes, as well as when the source code of RunFormula changes, the compilation of the script into bytecode must be performed anew using the `RunFlaParse` function.
