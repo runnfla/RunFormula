@@ -1077,7 +1077,7 @@ SI units: J N Th I T M L
 
 ### B. Интерфейсные функции и процедуры
 
-```
+```pascal
 function RunFlaParse(constref Fla:string; out Error:TRunFlaError):string;
 ```
 Компилирует исходный текст скрипта в байт-код. Параметры функции:\
@@ -1085,7 +1085,7 @@ function RunFlaParse(constref Fla:string; out Error:TRunFlaError):string;
 &nbsp; `Error` - запись с информацией об ошибке\
 &nbsp;
 
-```
+```pascal
 function RunFlaExecStr(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):string;
 ```
 Исполняет байт-код скрипта, возвращает результат в виде текстовой строки. Параметры функции:\
@@ -1094,7 +1094,7 @@ function RunFlaExecStr(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunF
 &nbsp; `FlaVar` - указатель на функцию инициализации переменных обратного вызова\
 &nbsp;
 
-```
+```pascal
 function RunFlaExecVrt(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):TRFVariant;  
 ```
 Исполняет байт-код скрипта, возвращает результат в виде вариантной записи. Параметры функции:\
@@ -1103,7 +1103,7 @@ function RunFlaExecVrt(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunF
 &nbsp; `FlaVar` - указатель на функцию инициализации переменных обратного вызова\
 &nbsp;
 
-```
+```pascal
 function RunFlaArg(Offset:SizeInt; Context:pointer):TRFVariant;
 ```
 Возвращает значение аргумента пользовательской функции. Параметры функции:\
@@ -1111,7 +1111,7 @@ function RunFlaArg(Offset:SizeInt; Context:pointer):TRFVariant;
 &nbsp; `Context` - указатель на контекст\
 &nbsp;
 
-```
+```pascal
 function RunFlaArgAsStr(Offset:SizeInt; Context:pointer):string;
 ```
 Возвращает значение аргумента пользовательской функции в виде текстовой строки. Параметры функции:\
@@ -1119,14 +1119,14 @@ function RunFlaArgAsStr(Offset:SizeInt; Context:pointer):string;
 &nbsp; `Context` - указатель на контекст\
 &nbsp;
 
-```
+```pascal
 procedure RunFlaRaise(ErrCode:TRunFlaErrCode);
 ```
 Формирует ошибку с указанным кодом. Параметр процедуры:\
 &nbsp; `ErrCode` - код ошибки\
 &nbsp;
 
-```
+```pascal
 function RunFlaFuncReg(constref Name:string; Func:TRunFlaFunc):TRunFlaErrCode;
 ```
 Регистрирует пользовательскую функцию. Параметры функции:\

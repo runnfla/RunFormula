@@ -1077,7 +1077,7 @@ SI units: J N Th I T M L
 
 ### B. Interface functions and procedures
 
-```
+```pascal
 function RunFlaParse(constref Fla:string; out Error:TRunFlaError):string;
 ```
 Compiles the source text of the script into bytecode. Parameters of the function:\
@@ -1085,7 +1085,7 @@ Compiles the source text of the script into bytecode. Parameters of the function
 &nbsp; `Error` - the record with information about the error\
 &nbsp;
 
-```
+```pascal
 function RunFlaExecStr(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):string;
 ```
 Executes the bytecode of the script, returns the result in the form of a string. Parameters of the function:\
@@ -1094,7 +1094,7 @@ Executes the bytecode of the script, returns the result in the form of a string.
 &nbsp; `FlaVar` - pointer to the callback variable initialization function\
 &nbsp;
 
-```
+```pascal
 function RunFlaExecVrt(constref Fla:string; var Error:TRunFlaError; FlaVar:TRunFlaVar=nil):TRFVariant;  
 ```
 Executes the bytecode of the script, returns the result in the form of a variant record. Parameters of the function:\
@@ -1103,7 +1103,7 @@ Executes the bytecode of the script, returns the result in the form of a variant
 &nbsp; `FlaVar` - pointer to the callback variable initialization function\
 &nbsp;
 
-```
+```pascal
 function RunFlaArg(Offset:SizeInt; Context:pointer):TRFVariant;
 ```
 Returns the value of an argument of a user-defined function. Parameters of the function:\
@@ -1111,7 +1111,7 @@ Returns the value of an argument of a user-defined function. Parameters of the f
 &nbsp; `Context` - pointer to the context\
 &nbsp;
 
-```
+```pascal
 function RunFlaArgAsStr(Offset:SizeInt; Context:pointer):string;
 ```
 Returns the value of an argument of a user-defined function in the form of a string. Parameters of the function:\
@@ -1119,14 +1119,14 @@ Returns the value of an argument of a user-defined function in the form of a str
 &nbsp; `Context` - pointer to the context\
 &nbsp;
 
-```
+```pascal
 procedure RunFlaRaise(ErrCode:TRunFlaErrCode);
 ```
 Raises an error with the specified code. Parameter of the procedure:\
 &nbsp; `ErrCode` - the error code\
 &nbsp;
 
-```
+```pascal
 function RunFlaFuncReg(constref Name:string; Func:TRunFlaFunc):TRunFlaErrCode;
 ```
 Registers a user-defined function. Parameters of the function:\
