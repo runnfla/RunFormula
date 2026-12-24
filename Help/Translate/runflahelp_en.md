@@ -688,7 +688,7 @@ A script can use functions declared directly within the script itself (script fu
 ```
 A script function is declared as follows:
 <pre>
-  func <name>( \<formal parameters separated by [,;]> ) [,;]
+  func <name>( &lt;formal parameters separated by [,;]&gt; ) [,;]
     one or more expressions separated by [,;]
     the result of the function = the result of the last expression
   endfunc
