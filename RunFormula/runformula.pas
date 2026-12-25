@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
-//  Version 1.0 RC2
-//  Released at 9.12.2026
+//  Version 1.0
+//  Released at 25.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
