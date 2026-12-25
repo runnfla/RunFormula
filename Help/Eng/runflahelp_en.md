@@ -757,7 +757,7 @@ The `TRFVariant` record has the following fields:
 <pre>
   VrType            : type of the passed value
   Dim               : physical dimension (0, if no dimension)
-  Str               : text string
+  Str               : string
   Int               : integer
   Float             : floating-point number, real part of a complex number
   Image             : imaginary part of a complex number
