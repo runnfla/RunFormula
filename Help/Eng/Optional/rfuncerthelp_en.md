@@ -2,7 +2,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Uncertainty Calculation Add-on Help
-//  Rev. 23.11.2026
+//  Rev. 25.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -21,7 +21,7 @@
 
 #### 1. Introduction
 
-This add-on adds support for calculations with values specified with uncertainty to RunFormula. Unlike the interval arithmetic implemented in the basic set of built-in functions, the functions and operators of this add-on process intervals using the uncertainty propagation method (based on partial derivatives), unless otherwise stated in their description.
+This add-on extends RunFormula with support for uncertain value calculations. Unlike the interval arithmetic implemented in the basic set of built-in functions, the functions and operators of this add-on process intervals using the uncertainty propagation method (based on partial derivatives), unless otherwise stated in their description.
 
 This method is used for the processing of experimental data, calculation of uncertainties of indirect measurements, and tolerance analysis, when the deviations are random in nature.
 

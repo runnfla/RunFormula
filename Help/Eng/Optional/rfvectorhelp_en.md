@@ -35,7 +35,7 @@ There is a built-in binary operator "*." for computing the dot product of vector
 ```
 The vector dot product operator has the same precedence as the arithmetic multiplication operator. The operator is available without including this add-on.
 
-#### 3. Functions for working with 2D radius vectors
+#### 3. 2D radius vectors functions
 
 `cross(<vector 1>, <vector 2>)` - returns a floating-point number (scalar) equal to the skew (pseudoscalar) product of the vectors
 
