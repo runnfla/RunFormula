@@ -51,8 +51,8 @@ The result of `RunFlaExecStr` is a string, while `RunFlaExecVrt` returns a varia
 
 #### Add-ons
 
-The `Optional` directory contains add-on modules:\
-&nbsp; - 2D Radius Vector operations\
+The `Optional` directory contains the following add-on modules:\
+&nbsp; - 2D Radius Vector Operations\
 &nbsp; - Uncertainty Calculation
 
 For more information on using RunFormula, please refer to the help files in the [Help](https://github.com/runnfla/RunFormula/blob/main/Help) directory (available in both English and Russian). Feel free to ask questions in [Discussions](https://github.com/runnfla/RunFormula/discussions).
