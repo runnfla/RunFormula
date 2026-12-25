@@ -16,7 +16,7 @@ Control flow functions: if(), case(), for(), repeat(), exit(), abort(), continue
 Ability to define functions directly within the script for later use;\
 Support for physical dimensions, their runtime checking, automatic calculation of the resulting dimension, and automatic conversion of values between different unit systems;\
 Support for the define directive;\
-Extensible functionality via plug-in modules;\
+Extensible functionality via add-on modules;\
 Compiling the source script into bytecode for multiple executions;\
 Minimal dependencies (only SysUtils in the base configuration).
 
@@ -49,9 +49,9 @@ The `RunFlaParse` function compiles the source script passed via its Fla paramet
 
 The result of `RunFlaExecStr` is a string, while `RunFlaExecVrt` returns a variant record.
 
-#### Plug-ins
+#### Add-ons
 
-The `Optional` directory contains plug-in modules:\
+The `Optional` directory contains add-on modules:\
 &nbsp; - 2D Radius-Vector operations\
 &nbsp; - Uncertainty Calculation
 
