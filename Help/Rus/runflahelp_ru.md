@@ -842,7 +842,7 @@ ShowMessage(RunFlaExecStr(RunFlaParse('A & A'), Error, @MyRunFlaVar));
 </pre>
 Тип записи `TRunFlaError` и перечень кодов ошибок `TRunFlaErrCode` определены в файле `runflaerr.inc`.
 
-При возникновении ошибки в поля Code и Position записываются соответствующие значения. Если функция `RunFlaParse` выполнена без ошибок, то в поле Code записывается код OK (0). Если функции `RunFlaExecStr/RunFlaExecVrt` выполнены без ошибок, то поля Code и Position не изменяются.
+При возникновении ошибки соответствующие значения записываются в поля Code и Position. Если функция `RunFlaParse` выполнена без ошибок, то в поле Code записывается код OK (0). Если функции `RunFlaExecStr/RunFlaExecVrt` выполнены без ошибок, то поля Code и Position не изменяются.
 
 #### 11.b. Глобальная переменная RunFlaErrCode
 
