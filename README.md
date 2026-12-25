@@ -12,7 +12,7 @@ Supported data types:\
 Arithmetic and logical operations: + - * / or and xor not shl (<<) shr (>>) mod div == <> < <= >= > in & (string concatenation) ** (integer exponentiation);\
 Variables and their runtime initialization via an external callback function;\
 A base set of built-in functions and the ability to register and use additional user-defined functions;\
-Control flow functions: if(), case(), for(), repeat(), exit(), abort(), continue(), break();\
+Flow control functions: if(), case(), for(), repeat(), exit(), abort(), continue(), break();\
 Ability to define functions directly within the script for later use;\
 Support for physical dimensions, their runtime checking, automatic calculation of the resulting dimension, and automatic conversion of values between different unit systems;\
 Support for the define directive;\
@@ -23,13 +23,13 @@ Minimal dependencies (only SysUtils in the base configuration).
 #### Integrating RunFormula into your project
 
 &nbsp; - Copy all files from the `RunFormula` directory (`runformula.pas` and all `.inc` files) to your project or a separate directory;\
-&nbsp; - Edit the `runflaopt.inc` file if you need to include plug-in modules;\
-&nbsp; - Add `RunFormula` to the `uses` clause of either the `interface` or `implementation` section. For example, like this:
+&nbsp; - Edit the `runflaopt.inc` file if you need to include add-on modules;\
+&nbsp; - Add `RunFormula` to the `uses` clause of either the `interface` or `implementation` section. For example:
 ```pascal
 implementation
 uses RunFormula;
 ```
-or, if using a separate directory:
+or, if a separate directory is used:
 ```pascal
 implementation
 uses RunFormula in 'RunFormula/runformula.pas';
@@ -37,7 +37,7 @@ uses RunFormula in 'RunFormula/runformula.pas';
 
 #### Using RunFormula in a host application
 
-The simplest way is to call `RunFlaParse` function and then pass its output to the `RunFlaExecStr` or `RunFlaExecVrt` functions. For example:
+The simplest way is to call the `RunFlaParse` function and then pass its output to the `RunFlaExecStr` or `RunFlaExecVrt` function. For example:
 ```pascal
 ShowMessage( RunFlaExecStr( RunFlaParse('9 * 3')));  // displays 27
 ```
@@ -45,7 +45,7 @@ or, with physical units:
 ```pascal
 ShowMessage( RunFlaExecStr( RunFlaParse('g = 9.8`N/kg`, t = 5, g * t`s` ** 2 / 2')));  // displays 122.5 m
 ```
-The `RunFlaParse` function compiles the source script passed via its Fla parameter into bytecode. The `RunFlaExecStr` or `RunFlaExecVrt` functions execute the script bytecode passed via their Fla parameter.
+The `RunFlaParse` function compiles the source script into bytecode. The `RunFlaExecStr` or `RunFlaExecVrt` function executes the script bytecode.
 
 The result of `RunFlaExecStr` is a string, while `RunFlaExecVrt` returns a variant record.
 
