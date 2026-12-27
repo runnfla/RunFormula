@@ -21,6 +21,8 @@
 
 // {$include ../Optional/rfuncert.inc}         // Uncertainty Calculation Add-on
 
+// {$include ../Optional/rferrhelper.inc}
+
 {$ifdef runfla_optface}
 {$include runflamsg.inc}                    // Error messages
 {$endif}

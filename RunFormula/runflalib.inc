@@ -113,23 +113,22 @@ begin
 {$endif}
 end;
 
-procedure DecStrRef(PS:PByte); inline;                     //DONE -oRFla.Lib -cRev.2026.12.04: Inline DecStrRef
+procedure DecStrRef(PS:PByte); inline;                     //DONE -oRFla.Lib -cRev.2026.12.27: Inline DecStrRef
 begin
-  if PSizeInt(PS)[-2]<0 then exit;
+  if (PSizeInt(PS)[-2]>0) and
 {$if SI = 8}
-  if InterlockedDecrement64(PSizeInt(PS)[-2])=0 then
+    (InterlockedDecrement64(PSizeInt(PS)[-2])=0)
 {$else}
-  if InterlockedDecrement(PSizeInt(PS)[-2])=0 then
+    (InterlockedDecrement(PSizeInt(PS)[-2])=0)
 {$endif}
-    FreeMem(PS-SAnsiRec);
+    then FreeMem(PS-SAnsiRec);
 end;
 
-function MakeStrPtr(Lng:SizeInt; PS:PByte=nil):PByte;      //DONE -oRFla.Lib -cRev.2026.12.06: Func MakeStrPtr
-var cp : TSystemCodePage = CP_ACP;
-begin
-  if PS<>nil then cp:=PAnsiRec(PS-SAnsiRec)^.CodePage;
+function MakeStrPtr(Lng:SizeInt; PS:PByte=nil; CP:TSystemCodePage=CP_ACP):PByte;
+begin                                          //DONE -oRFla.Lib -cRev.2026.12.27: Func MakeStrPtr
+  if PS<>nil then CP:=PAnsiRec(PS-SAnsiRec)^.CodePage;
   with PAnsiRec(BufZ(Lng+SAnsiRec))^ do begin
-    CodePage:=cp;
+    CodePage:=CP;
     ElementSize:=1;
     Ref:=1;
     Len:=Lng;

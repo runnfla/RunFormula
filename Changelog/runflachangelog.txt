@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Changelog
-//  Rev. 25.12.2026
+//  Rev. 27.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -99,4 +99,5 @@ RunFlaArgAsStr
 - Changed: Built-in function unitstr() requires prefix mode argument
 
 ===== Develop branch changes =====
+- Added: New error code - UserError
 

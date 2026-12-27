@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Error messages include file
-//  Rev. 11.07.2026
+//  Rev. 27.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -65,6 +65,7 @@ const
       (ErrCode : RangeType; ErrMsg : 'Range bounds must be integers'),
       (ErrCode : CommaDigit; ErrMsg : 'Space required between number and comma/semicolon'),
       (ErrCode : EmptyString; ErrMsg : 'Empty String disallow'),
-      (ErrCode : LoopTimeOut; ErrMsg : 'Loop TimeOut')
+      (ErrCode : LoopTimeOut; ErrMsg : 'Loop TimeOut'),
+      (ErrCode : UserError; ErrMsg : 'User-defined error')
     );
 

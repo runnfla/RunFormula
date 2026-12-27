@@ -1,7 +1,7 @@
 //******************************************************
 //  RunFormula Unit-aware Expression Scripting Engine
 //  Error codes include file
-//  Rev. 11.07.2026
+//  Rev. 27.12.2026
 
 //  Author: Alexander Torubarov
 //  Contact: runfla@yandex.com
@@ -62,7 +62,8 @@ type
     RangeType,         // Range bounds must be integers
     CommaDigit,        // Space required between number and comma/semicolon
     EmptyString,       // Empty String disallow
-    LoopTimeOut        // Loop TimeOut
+    LoopTimeOut,       // Loop TimeOut
+    UserError          // User-defined error      must be last
   );
 
   TRunFlaError = record
