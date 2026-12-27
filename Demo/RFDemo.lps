@@ -492,7 +492,7 @@
         <Filename Value="..\RunFormula\runformula.pas"/>
         <UnitName Value="RunFormula"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="50" Y="6"/>
+        <CursorPos X="51" Y="6"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit>
@@ -514,7 +514,8 @@
       <Unit>
         <Filename Value="..\RunFormula\runflaopt.inc"/>
         <EditorIndex Value="10"/>
-        <CursorPos X="63" Y="8"/>
+        <TopLine Value="2"/>
+        <CursorPos X="63" Y="13"/>
         <UsageCount Value="101"/>
         <Loaded Value="True"/>
       </Unit>
@@ -663,7 +664,7 @@
         <Filename Value="..\Changelog\runflachangelog.txt"/>
         <EditorIndex Value="21"/>
         <TopLine Value="76"/>
-        <CursorPos X="22" Y="91"/>
+        <CursorPos X="36" Y="102"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="Text"/>
@@ -827,8 +828,7 @@
       <Unit>
         <Filename Value="..\Optional\rferrhelper.inc"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="20"/>
-        <CursorPos X="56" Y="34"/>
+        <CursorPos X="33" Y="3"/>
         <UsageCount Value="10"/>
       </Unit>
     </Units>
