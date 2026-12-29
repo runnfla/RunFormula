@@ -100,4 +100,5 @@ RunFlaArgAsStr
 
 ===== Develop branch changes =====
 - Added: New error code - UserError
+- Deprecated: Imaginary 1 constant J will be removed
 

@@ -73,18 +73,16 @@ begin
   raise EError.Create(ErrCode, CharPos);
 end;
 
-procedure TypeDisallow(VT:TVType);             //DONE -oRFla.Lib -cRev.2026.10.08: Proc TypeDisallow TVType
-var c : TRunFlaErrCode;
+procedure TypeDisallow(VT:TVType);             //DONE -oRFla.Lib -cRev.2026.12.29: Proc TypeDisallow TVType
 begin
   case VT of
-    VNone  : c:=NoneDisallow;
-    VFloat : c:=FloatDisallow;
-    VCplex : c:=CplexDisallow;
-    VGap, VIGap : c:=RangeDisallow;
-    VStr   : c:=StrDisallow;
-    VArr   : c:=ArrDisAllow;
+    VNone  : RaiseError(NoneDisallow);
+    VFloat : RaiseError(FloatDisallow);
+    VCplex : RaiseError(CplexDisallow);
+    VGap, VIGap : RaiseError(RangeDisallow);
+    VStr   : RaiseError(StrDisallow);
+    VArr   : RaiseError(ArrDisAllow);
   end;
-  RaiseError(c);
 end;
 
 procedure TypeDisallow(X, Y:PValRec);          //DONE -oRFla.Lib -cRev.2026.10.08: Proc TypeDisallow PValRec
